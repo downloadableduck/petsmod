@@ -8,6 +8,13 @@ plugins {
     id 'idea'
 }
 
+architectury {
+    if (!project.snapshot == "true") {
+        platformSetupLoomIde()
+        neoForge()
+    }
+}
+
 repositories {
     maven { url "https://maven.shedaniel.me/" }
     maven { url "https://maven.terraformersmc.com/" }
@@ -20,13 +27,6 @@ sourceSets {
     gametest {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
-    }
-}
-
-architectury {
-    if (!snapshot) {
-        platformSetupLoomIde()
-        neoForge()
     }
 }
 
@@ -74,7 +74,7 @@ version = mod_version
 group = maven_group
 
 dependencies {
-    if (snapshot) return;
+    if (project.snapshot == "true") return;
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
     include "com.davidehrmann.vcdiff:vcdiff-core:${project.vcdiff_version}"
     include "org.java-websocket:Java-WebSocket:${project.java_websocket_version}"
@@ -98,7 +98,7 @@ java {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-if (!snapshot) {
+if (!project.snapshot == "true") {
     loom {
         mods {
             "pets_mod" {
