@@ -5,7 +5,6 @@ import com.jeff.pets.client.addon.impl.PetSkin;
 import com.jeff.pets.test.PetsModTestInit;
 import com.jeff.pets.test.client.render.TestDummyRenderer;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 import java.util.List;

@@ -23,7 +23,7 @@ public class ClientDrownedRenderer extends PetRenderer<@NotNull ClientDrowned, @
     }
 
     public static LayerDefinition createBaseDrownedLayer() {
-        ClientDrownedModel.createBodyLayer(CubeDeformation.NONE);
+        ClientDrownedModel.createMesh(CubeDeformation.NONE, 0);
         return LayerDefinition.create(new MeshDefinition(), 64, 64);
     }
 

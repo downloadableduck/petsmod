@@ -14,8 +14,8 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "JEIPatcher",
     "PlayerRideVehicleMixin",
-    "SoundSourceMixin",
-    "JEIPatcher"
+    "SoundSourceMixin"
   ]
 }

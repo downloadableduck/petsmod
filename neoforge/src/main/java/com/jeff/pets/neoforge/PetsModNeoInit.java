@@ -23,8 +23,10 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.nio.file.Path;
 import java.util.Collection;
@@ -34,7 +36,7 @@ import java.util.List;
 @EventBusSubscriber
 public final class PetsModNeoInit {
     public PetsModNeoInit(ModContainer modContainer) {
-        modContainer.registerExtensionPoint(IConfigScreenFactory.class, (_, _) -> new PetsConfigScreen());
+        //modContainer.registerExtensionPoint(IConfigScreenFactory.class, (_, _) -> new PetsConfigScreen());
     }
 
     @SubscribeEvent

@@ -2,8 +2,8 @@ package com.jeff.pets.client.autoupdate.impl;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.SystemToast;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -19,7 +19,7 @@ public class PetsModToast extends SystemToast {
 
     @Override
     public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, @NotNull Font font, long fullyVisibleForMs) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(MOD_ID, "toast/pets-mod-toast"), 0, 0, this.width(), this.height());
+        graphics.blitSprite(GuiPipeline.TEXTURED, Identifier.fromNamespaceAndPath(MOD_ID, "toast/pets-mod-toast"), 0, 0, this.width(), this.height());
         if (this.messageLines.isEmpty()) {
             this.extractTextLines(graphics, font, this.titleLines, 12, -256);
         } else {

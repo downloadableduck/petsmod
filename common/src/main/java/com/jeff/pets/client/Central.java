@@ -42,10 +42,8 @@ import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.synchronization.SuggestionProviders;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -84,9 +82,9 @@ public class Central {
     public static final List<String> PIGLIN_SKINS = List.of("piglin", "zombified", "brute");
     public static final List<String> WOLF_SKINS = List.of("pale", "ashen", "black", "chestnut", "rusty", "snowy", "spotted", "striped", "woods");
     public static final List<String> PETS_LIST = new ArrayList<>();
-    public static final SuggestionProvider<ClientSuggestionProvider> PETS = (_, builder) ->
-            SharedSuggestionProvider.suggest(PETS_LIST, builder);
-    private static final SuggestionProvider<SharedSuggestionProvider> ON_OFF = (_, builder) -> SharedSuggestionProvider.suggest(new String[]{"off", "on"}, builder);
+    public static final SuggestionProvider<ClientSuggestionContext> PETS = (_, builder) ->
+            SuggestionContext.suggest(PETS_LIST, builder);
+    private static final SuggestionProvider<ClientSuggestionContext> ON_OFF = (_, builder) -> SuggestionContext.suggest(new String[]{"off", "on"}, builder);
     private static final List<String> DUCK_SKINS = List.of("mallard", "pekin", "rubber", "bronze", "silver");
     private static final List<String> CAT_SKINS = List.of("black", "tuxedo", "british shorthair", "calico", "jellie", "ocelot", "persian", "ragdoll", "red", "siamese", "tabby", "white");
     private static final List<String> AXOLOTL_SKINS = List.of("pink", "brown", "gold", "cyan", "blue");
@@ -214,12 +212,13 @@ public class Central {
     public static Koi koi;
     public static Stingray stingray;
     public static ClientSulfurCube sulfurCube;
-    public static CommandDispatcher<ClientSuggestionProvider> dispatcher;
+    public static ClientFrostbite frostbite;
+    public static CommandDispatcher<ClientSuggestionContext> dispatcher;
     public final String petsModBuild;
     public final Collection<String> modsInstalled;
     public final boolean devEnv;
     private final Path configDir;
-    private final SuggestionProvider<ClientSuggestionProvider> SKINS = (_, builder) -> {
+    private final SuggestionProvider<ClientSuggestionContext> SKINS = (_, builder) -> {
         String remaining = builder.getRemainingLowerCase();
 
         for (String s : currentSuggestions) {
@@ -354,6 +353,7 @@ public class Central {
         Utils.despawnEntity(koi);
         Utils.despawnEntity(stingray);
         Utils.despawnEntity(sulfurCube);
+        Utils.despawnEntity(frostbite);
         AddonStage.DESPAWNPET.execute();
     }
 
@@ -463,6 +463,7 @@ public class Central {
         koi = new Koi(PetsInitializer.KOI, world);
         stingray = new Stingray(PetsInitializer.STINGRAY, world);
         sulfurCube = new ClientSulfurCube(PetsInitializer.SULFUR_CUBE, world);
+        frostbite = new ClientFrostbite(PetsInitializer.FROSTBITE, world);
         AddonStage.INSTANTIATEPET.execute();
 
         if (world != null) {
@@ -664,6 +665,8 @@ public class Central {
                 Utils.summonPet(stingray, CONFIG.stingrayName);
             } else if (Objects.equals(CONFIG.activePet, "sulfur_cube")) {
                 Utils.summonPet(sulfurCube, CONFIG.sulfurCubeName);
+            } else if (Objects.equals(CONFIG.activePet, "frostbite")) {
+                Utils.summonPet(frostbite, CONFIG.frostbiteName);
             }
             AddonStage.SUMMONPET.execute();
         }
@@ -771,6 +774,7 @@ public class Central {
         Utils.checkName("koi", koi, CONFIG.koiName);
         Utils.checkName("stingray", stingray, CONFIG.stingrayName);
         Utils.checkName("sulfur_cube", sulfurCube, CONFIG.sulfurCubeName);
+        Utils.checkName("frostbite", frostbite, CONFIG.frostbiteName);
         AddonStage.CHECKPETNAMES.execute();
     }
 
@@ -1047,6 +1051,7 @@ public class Central {
         CONFIG.sulfurCubeName = Utils.checkNullString(CONFIG.sulfurCubeName);
         CONFIG.sulfurCubeSkin = Utils.checkNullString(CONFIG.sulfurCubeSkin, "air");
         CONFIG.dismissedVersion = Utils.checkNullString(CONFIG.dismissedVersion);
+        CONFIG.frostbiteName = Utils.checkNullString(CONFIG.frostbiteName);
     }
 
     public static void registerAddonConfigData() {
@@ -1118,7 +1123,7 @@ public class Central {
                 "spider", "squid", "stingray", "stray", "strider", "tadpole", "toxifin slab",
                 "traitor", "turtle",
                 "vex", "villager", "vindicator", "wandering trader", "warden", "witch", "wither",
-                "wither skeleton", "wolf", "zombie", "zombie villager", "sulfur cube"};
+                "wither skeleton", "wolf", "zombie", "zombie villager", "sulfur cube", "frostbite"};
         PETS_LIST.addAll(List.of(stuffs));
         AddonStage.SETUPLIST.execute();
     }
@@ -1185,9 +1190,9 @@ public class Central {
      */
     public void createPetCommand(ClientCommandRegistrar registrar) {
         Central.dispatcher = registrar.getDispatcher();
-        LiteralCommandNode<ClientSuggestionProvider> root = registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("pet")
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("species")
-                        .then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("species", StringArgumentType.greedyString())
+        LiteralCommandNode<ClientSuggestionContext> root = registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("pet")
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("species")
+                        .then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("species", StringArgumentType.greedyString())
                                 .suggests(PETS)
                                 .executes((context) -> {
                                     AtomicBoolean isValid = new AtomicBoolean(true);
@@ -1314,6 +1319,7 @@ public class Central {
                                         case "stingray" -> Utils.setActivePet(stingray, "stingray");
                                         case "sulfur_cube", "sulfur cube" ->
                                                 Utils.setActivePet(sulfurCube, "sulfur_cube");
+                                        case "frostbite" -> Utils.setActivePet(frostbite, "frostbite");
                                         case null, default -> isValid.set(false);
                                     }
 
@@ -1330,8 +1336,8 @@ public class Central {
                                     updateSuggestions(Minecraft.getInstance());
                                     return 1;
                                 })))
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("name")
-                        .then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("name", StringArgumentType.greedyString())
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("name")
+                        .then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("name", StringArgumentType.greedyString())
                                 .executes(context -> {
                                     String name = StringArgumentType.getString(context, "name");
                                     if (!summonedEntity.isEmpty()) {
@@ -1339,8 +1345,8 @@ public class Central {
                                     }
                                     return 1;
                                 })))
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("skin")
-                        .then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("skin", StringArgumentType.greedyString())
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("skin")
+                        .then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("skin", StringArgumentType.greedyString())
                                 .suggests(this.SKINS)
                                 .executes(context -> {
                                     String skin = StringArgumentType.getString(context, "skin");
@@ -1356,9 +1362,9 @@ public class Central {
                                     this.saveConfig();
                                     return 1;
                                 })))
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("toggle")
-                        .then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("choice", StringArgumentType.greedyString())
-                                .suggests(SuggestionProviders.cast(ON_OFF))
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("toggle")
+                        .then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("choice", StringArgumentType.greedyString())
+                                .suggests(ON_OFF)
                                 .executes(context -> {
                                     String preference = StringArgumentType.getString(context, "choice");
                                     String uuid = Minecraft.getInstance().player != null ? Minecraft.getInstance().player.getStringUUID() : null;
@@ -1377,51 +1383,51 @@ public class Central {
                                     }
                                     return 1;
                                 })))
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("help")
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("help")
                         .executes(_ -> {
                             Minecraft.getInstance().player.sendSystemMessage(Component.translatable("message.pets-mod.pet-help"));
                             return 1;
                         }))
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("teleport")
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("teleport")
                         .executes(_ -> {
                             Objects.requireNonNull(Minecraft.getInstance().getConnection()).sendCommand("teleportpet");
                             return 1;
                         }))
-                .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("settings")
-                        .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("baby")
-                                .then(RequiredArgumentBuilder.<ClientSuggestionProvider, Boolean>argument("toggle", BoolArgumentType.bool())
+                .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("settings")
+                        .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("baby")
+                                .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
                                         .executes((context) -> {
                                             CONFIG.isBaby = context.getArgument("toggle", boolean.class);
                                             return 1;
                                         })))
-                        .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("always_show_nametags")
-                                .then(RequiredArgumentBuilder.<ClientSuggestionProvider, Boolean>argument("toggle", BoolArgumentType.bool())
+                        .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("always_show_nametags")
+                                .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
                                         .executes((context -> {
                                             CONFIG.alwaysRenderNametag = context.getArgument("toggle", boolean.class);
                                             return 1;
                                         }))))
-                        .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("hit_through_pets")
-                                .then(RequiredArgumentBuilder.<ClientSuggestionProvider, Boolean>argument("toggle", BoolArgumentType.bool())
+                        .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("hit_through_pets")
+                                .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
                                         .executes(context -> {
                                             CONFIG.hitThroughPets = context.getArgument("toggle", boolean.class);
                                             return 1;
                                         })))
-                        .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("enable_wandering")
-                                .then(RequiredArgumentBuilder.<ClientSuggestionProvider, Boolean>argument("toggle", BoolArgumentType.bool())
+                        .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("enable_wandering")
+                                .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
                                         .executes(context -> {
                                             CONFIG.wanderingEnabled = context.getArgument("toggle", boolean.class);
                                             return 1;
                                         })))
-                        .then(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("receive_update_notifications")
-                                .then(RequiredArgumentBuilder.<ClientSuggestionProvider, Boolean>argument("toggle", BoolArgumentType.bool())
+                        .then(LiteralArgumentBuilder.<ClientSuggestionContext>literal("receive_update_notifications")
+                                .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
                                         .executes(context -> {
                                             CONFIG.notifyForUpdates = context.getArgument("toggle", boolean.class);
                                             return 1;
                                         })))));
         PetsModAddons.forEachAddedSetting((string, field) -> {
             root.getChild("settings").addChild(
-                    registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal(string)
-                    .then(RequiredArgumentBuilder.<ClientSuggestionProvider, Boolean>argument("toggle", BoolArgumentType.bool())
+                    registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal(string)
+                    .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
                             .executes(context -> {
                                 try {
                                     field.set(null, context.getArgument("toggle", boolean.class));
@@ -1440,12 +1446,11 @@ public class Central {
      */
     public void createPetSkinCommand(ClientCommandRegistrar registrar) {
         if (Minecraft.getInstance().getConnection() != null) {
-            ClientPacketListener connection = Minecraft.getInstance().getConnection();
-            RootCommandNode<ClientSuggestionProvider> commandRoot = connection.getCommands().getRoot();
+            RootCommandNode<ClientSuggestionContext> commandRoot = registrar.getDispatcher().getRoot();
             commandRoot.getExamples().clear();
         }
 
-        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("petskin").then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("skin", StringArgumentType.greedyString())
+        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("petskin").then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("skin", StringArgumentType.greedyString())
                 .suggests(this.SKINS)
                 .executes((context) -> {
                     String skin = StringArgumentType.getString(context, "skin");
@@ -1459,7 +1464,7 @@ public class Central {
      * Creates the command that allows the user to use {@code /teleportpet}.
      */
     void createPetTeleportCommand(ClientCommandRegistrar registrar) {
-        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("teleportpet").executes((_) -> {
+        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("teleportpet").executes((_) -> {
             despawnPet();
             Player player = Minecraft.getInstance().player;
             NetworkManager.get().broadcastTeleportPet(Objects.requireNonNull(player).getStringUUID(), player.getX(), player.getY(), player.getZ());
@@ -1472,7 +1477,7 @@ public class Central {
      * Creates the command that allows the user to use {@code /petspecies}.
      */
     void createPetSpeciesCommand(ClientCommandRegistrar registrar) {
-        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("petspecies").then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("species", StringArgumentType.greedyString()).suggests(PETS).executes((context) -> {
+        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("petspecies").then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("species", StringArgumentType.greedyString()).suggests(PETS).executes((context) -> {
             String species = StringArgumentType.getString(context, "species");
             Objects.requireNonNull(Minecraft.getInstance().getConnection()).sendCommand("pet species " + species);
             this.showDeprecationWarning("pet species <skin>");
@@ -1484,7 +1489,7 @@ public class Central {
      * Creates a help command to let the user easily view the commands at their disposal.
      */
     void createPetHelpCommand(ClientCommandRegistrar registrar) {
-        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("pethelp").executes(_ -> {
+        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("pethelp").executes(_ -> {
             Objects.requireNonNull(Minecraft.getInstance().getConnection()).sendCommand("pet help");
             this.showDeprecationWarning("pet help");
             return 1;
@@ -1495,7 +1500,7 @@ public class Central {
      * Creates the command that allows the user to change their pet's name.
      */
     void createPetNameCommand(ClientCommandRegistrar registrar) {
-        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("petname").then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("name", StringArgumentType.greedyString()).executes((context) -> {
+        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("petname").then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("name", StringArgumentType.greedyString()).executes((context) -> {
             String name = StringArgumentType.getString(context, "name");
             Objects.requireNonNull(Minecraft.getInstance().getConnection()).sendCommand("pet name " + name);
             return 1;
@@ -1506,14 +1511,14 @@ public class Central {
      * Creates the command that allows the user to toggle their pet on and off.
      */
     void createToggleCommand(ClientCommandRegistrar registrar) {
-        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionProvider>literal("pet").then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("preference", StringArgumentType.string()).suggests(SuggestionProviders.cast(ON_OFF)).executes((context) -> {
+        registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal("pet").then(RequiredArgumentBuilder.<ClientSuggestionContext, String>argument("preference", StringArgumentType.string()).suggests(ON_OFF).executes((context) -> {
             String preference = StringArgumentType.getString(context, "preference");
             Objects.requireNonNull(Minecraft.getInstance().getConnection()).sendCommand("pet toggle " + preference);
             return 1;
         })));
     }
 
-    public void checkValidPet(boolean isValid, CommandContext<ClientSuggestionProvider> context, String species) {
+    public void checkValidPet(boolean isValid, CommandContext<ClientSuggestionContext> context, String species) {
         if (!isValid) {
             Minecraft.getInstance().player.sendSystemMessage(Component.translatable("message.pets-mod.unsupported-species", Component.literal(species).withStyle(ChatFormatting.RED)));
         } else if (CONFIG.petOn) {

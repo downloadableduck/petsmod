@@ -11,7 +11,7 @@ import com.jeff.pets.client.network.NetworkManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -110,7 +110,7 @@ public class DropdownMenu {
 
             Identifier id = this.getTexture(value, hovered);
             graphics.pose().pushMatrix();
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, width, slotHeight, color);
+            graphics.blitSprite(GuiPipeline.TEXTURED, id, x, y, width, slotHeight, color);
             for (int i = 0; i < lines.size(); i++) {
                 int lineY = y + padding + (i * font.lineHeight);
                 graphics.text(font, lines.get(i), x + padding, lineY, color, false);
@@ -157,7 +157,7 @@ public class DropdownMenu {
                 } else {
                     searchBox.setY(finalTopY - searchBox.getHeight());
                 }
-                searchBox.extractRenderState(graphics, mouseX, mouseY, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaTicks());
+                searchBox.extractRenderState(graphics);
             }
         });
     }

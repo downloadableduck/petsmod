@@ -10,14 +10,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import static com.jeff.pets.client.Central.CONFIG;
-import static com.mojang.text2speech.Narrator.LOGGER;
 
 /**
  * Represents the stages of addon loading and processing in chronological order.

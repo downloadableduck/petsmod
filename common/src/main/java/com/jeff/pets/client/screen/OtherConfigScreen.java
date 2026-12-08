@@ -7,10 +7,9 @@ import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import org.jetbrains.annotations.NotNull;
 
 import java.net.URI;
@@ -27,12 +26,12 @@ public class OtherConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
         Window window = Minecraft.getInstance().getWindow();
         graphics.pose().pushMatrix();
         graphics.fill(0, 0, this.width, this.height, 0xFF000000);
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Utils.withModNamespace("textures/gui/background.png"), 0, 0, 0, 0, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 128, 128, 128, 128);
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, Utils.withModNamespace("textures/gui/background.png"), 0, 0, 0, 0, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 128, 128, 128, 128);
         graphics.pose().popMatrix();
     }
 

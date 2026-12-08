@@ -287,6 +287,7 @@ public class Utils {
             case "koi" -> new Koi(PetsInitializer.KOI, world);
             case "stingray" -> new Stingray(PetsInitializer.STINGRAY, world);
             case "sulfur_cube" -> new ClientSulfurCube(PetsInitializer.SULFUR_CUBE, world);
+            case "frostbite" -> new ClientFrostbite(PetsInitializer.FROSTBITE, world);
             default -> null;
         };
     }
@@ -406,6 +407,7 @@ public class Utils {
             case "stingray" -> CONFIG.stingrayName;
             case "traitor" -> CONFIG.traitorName;
             case "sulfur_cube" -> CONFIG.sulfurCubeName;
+            case "frostbite" -> CONFIG.frostbiteName;
             default -> "";
         };
     }
@@ -520,6 +522,7 @@ public class Utils {
             case "koi" -> CONFIG.koiName = name;
             case "stingray" -> CONFIG.stingrayName = name;
             case "sulfur_cube" -> CONFIG.sulfurCubeName = name;
+            case "frostbite" -> CONFIG.frostbiteName = name;
         }
         if (Minecraft.getInstance().player != null) {
             NetworkManager.get().broadcastChangePetName(Minecraft.getInstance().player.getStringUUID(), Utils.getActivePetName());
@@ -581,6 +584,7 @@ public class Utils {
             case "dumbo_octopus" -> CONFIG.dumboOctopusSkin;
             case "traitor" -> CONFIG.traitorSkin;
             case "sulfur_cube" -> CONFIG.sulfurCubeSkin;
+            case "frostbite" -> CONFIG.frostbiteName;
             default -> "not_a_skin";
         };
 
@@ -1415,7 +1419,12 @@ public class Utils {
             case "koi" -> Central.koi;
             case "stingray" -> Central.stingray;
             case "sulfur_cube" -> Central.sulfurCube;
+            case "frostbite" -> Central.frostbite;
             default -> null;
         };
+    }
+
+    public static float clamp(float a, float b, float c) {
+        return a < b ? b : Math.min(a, c);
     }
 }

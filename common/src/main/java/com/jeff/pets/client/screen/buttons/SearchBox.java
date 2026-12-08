@@ -34,8 +34,8 @@ public class SearchBox extends EditBox {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         if (this.getValue().isEmpty()) {
             graphics.text(Minecraft.getInstance().font, search, this.textX, this.textY, -9408400);
         }

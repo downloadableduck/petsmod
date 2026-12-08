@@ -3,12 +3,8 @@ package com.jeff.pets.client;
 import com.jeff.pets.client.enums.Action;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.Field;
-import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Stores all the values that are serialized into a JSON config located at {@code ./minecraft/config/petsconfig.json}
@@ -165,6 +161,8 @@ public class PetsConfig {
 
     public String headSkin;
     public String headName;
+
+    public String frostbiteName;
 
     public boolean isBaby;
 
