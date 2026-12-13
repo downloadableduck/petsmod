@@ -4,6 +4,7 @@ import com.jeff.pets.client.Central;
 import com.jeff.pets.client.api.Loader;
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.main.GameConfig;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
@@ -47,14 +48,6 @@ public class MinecraftMixin {
                     if (insn.getOpcode() == Opcodes.RETURN) {
 
                         InsnList toInject = new InsnList();
-
-                        toInject.add(new MethodInsnNode(
-                                Opcodes.INVOKESTATIC,
-                                "com/jeff/pets/client/PetsClientInitializer",
-                                "registerRenderers",
-                                "()V",
-                                false
-                        ));
 
                         toInject.add(new MethodInsnNode(
                                 Opcodes.INVOKESTATIC,

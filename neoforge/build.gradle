@@ -9,10 +9,10 @@ plugins {
 }
 
 architectury {
-    if (!project.snapshot == "true") {
+    //if (!project.snapshot == "true") {
         platformSetupLoomIde()
         neoForge()
-    }
+    //}
 }
 
 repositories {

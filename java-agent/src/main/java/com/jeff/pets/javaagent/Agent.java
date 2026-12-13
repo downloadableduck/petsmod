@@ -2,8 +2,11 @@ package com.jeff.pets.javaagent;
 
 import com.jeff.pets.client.Central;
 import com.jeff.pets.javaagent.asm.*;
+import net.fabricmc.fabric.mixin.command.client.ClientPacketListenerImplMixin;
 import net.fabricmc.fabric.mixin.command.client.ClientPacketListenerMixin;
 import net.fabricmc.fabric.mixin.command.client.ClientSuggestionProviderMixin;
+import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
+import net.minecraft.commands.CommandBox;
 import nilloader.NilAgent;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
@@ -27,11 +30,17 @@ public class Agent implements Runnable {
                 if (className.contains("net/minecraft"))
                     classfileBuffer = MakeEverythingPublicLol.transform(classfileBuffer);
                 switch (className) {
+                    case "net/minecraft/commands/CommandBox" -> {
+                        return CommandBoxMixin.transform(classfileBuffer);
+                    }
                     case "net/minecraft/world/entity/ai/attributes/DefaultAttributes" -> {
                         return AttributeSupplierMixin.transform(classfileBuffer);
                     }
                     case "net/minecraft/client/multiplayer/ClientPacketListener" -> {
                         return ClientPacketListenerMixin.transform(com.jeff.pets.javaagent.asm.ClientPacketListenerMixin.transform(classfileBuffer));
+                    }
+                    case "net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl" -> {
+                        return ClientPacketListenerImplMixin.transform(ClientCommonPacketListenerImplMixin.transform(classfileBuffer));
                     }
                     case "net/minecraft/client/renderer/entity/state/WitherRenderState" -> {
                         return WitherRenderStateAccessor.transform(classfileBuffer);
@@ -75,7 +84,7 @@ public class Agent implements Runnable {
                     case "net/minecraft/sounds/SoundSource" -> {
                         return SoundSourceMixin.transform(classfileBuffer);
                     }
-                    case "net/minecraft/client/multiplayer/ClientSuggestionProvider" -> {
+                    case "net/minecraft/client/multiplayer/ClientSuggestionContext" -> {
                         ClassReader reader = new ClassReader(classfileBuffer);
                         ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_FRAMES);
                         ClientSuggestionProviderMixin visitor = new ClientSuggestionProviderMixin(writer);

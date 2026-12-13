@@ -4,11 +4,15 @@ import com.jeff.pets.client.Central;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.SuggestionBox;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
+
+import java.lang.reflect.Field;
 
 public class ClientPacketListenerMixin {
     public static byte[] transform(byte[] basicClass) {
@@ -70,14 +74,5 @@ public class ClientPacketListenerMixin {
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
         classNode.accept(writer);
         return writer.toByteArray();
-    }
-
-    public static void handleCommands() {
-        CommandDispatcher<ClientSuggestionProvider> serverDispatcher = Minecraft.getInstance().getConnection().getCommands();
-        CommandNode clientPetNode = Central.dispatcher.getRoot().getChild("pet");
-        if (clientPetNode != null) {
-            serverDispatcher.getRoot().getChildren().removeIf(node -> node.getName().equals("pet"));
-            serverDispatcher.getRoot().addChild(clientPetNode);
-        }
     }
 }

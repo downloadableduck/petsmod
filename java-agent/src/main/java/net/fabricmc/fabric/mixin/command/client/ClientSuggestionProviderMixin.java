@@ -29,7 +29,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             mv.visitCode();
 
             mv.visitVarInsn(ALOAD, 0);
-            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "minecraft", "Lnet/minecraft/client/Minecraft;");
+            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "minecraft", "Lnet/minecraft/client/Minecraft;");
             mv.visitFieldInsn(GETFIELD, "net/minecraft/client/Minecraft", "gui", "Lnet/minecraft/client/gui/Gui;");
             mv.visitFieldInsn(GETFIELD, "net/minecraft/client/gui/Gui", "hud", "Lnet/minecraft/client/gui/Hud;");
             mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/client/gui/Hud", "getChat", "()Lnet/minecraft/client/gui/components/ChatComponent;", false);
@@ -37,7 +37,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/client/gui/components/ChatComponent", "addClientSystemMessage", "(Lnet/minecraft/network/chat/Component;)V", false);
 
             mv.visitVarInsn(ALOAD, 0);
-            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "minecraft", "Lnet/minecraft/client/Minecraft;");
+            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "minecraft", "Lnet/minecraft/client/Minecraft;");
             mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/client/Minecraft", "getNarrator", "()Lnet/minecraft/client/GameNarrator;", false);
             mv.visitVarInsn(ALOAD, 1);
             mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/client/GameNarrator", "saySystemChatQueued", "(Lnet/minecraft/network/chat/Component;)V", false);
@@ -57,7 +57,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/network/chat/MutableComponent", "append", "(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;", false);
             mv.visitFieldInsn(GETSTATIC, "net/minecraft/ChatFormatting", "RED", "Lnet/minecraft/ChatFormatting;");
             mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/network/chat/MutableComponent", "withStyle", "(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;", false);
-            mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "sendFeedback", "(Lnet/minecraft/network/chat/Component;)V", false);
+            mv.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/client/multiplayer/ClientSuggestionContext", "sendFeedback", "(Lnet/minecraft/network/chat/Component;)V", false);
 
             mv.visitInsn(RETURN);
             mv.visitMaxs(2, 2);
@@ -68,7 +68,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             MethodVisitor mv = super.visitMethod(ACC_PUBLIC, "getClient", "()Lnet/minecraft/client/Minecraft;", null, null);
             mv.visitCode();
             mv.visitVarInsn(ALOAD, 0);
-            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "minecraft", "Lnet/minecraft/client/Minecraft;");
+            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "minecraft", "Lnet/minecraft/client/Minecraft;");
             mv.visitInsn(ARETURN);
             mv.visitMaxs(1, 1);
             mv.visitEnd();
@@ -78,7 +78,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             MethodVisitor mv = super.visitMethod(ACC_PUBLIC, "getPlayer", "()Lnet/minecraft/client/player/LocalPlayer;", null, null);
             mv.visitCode();
             mv.visitVarInsn(ALOAD, 0);
-            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "minecraft", "Lnet/minecraft/client/Minecraft;");
+            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "minecraft", "Lnet/minecraft/client/Minecraft;");
             mv.visitFieldInsn(GETFIELD, "net/minecraft/client/Minecraft", "player", "Lnet/minecraft/client/player/LocalPlayer;");
             mv.visitInsn(ARETURN);
             mv.visitMaxs(1, 1);
@@ -89,7 +89,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             MethodVisitor mv = super.visitMethod(ACC_PUBLIC, "getLevel", "()Lnet/minecraft/client/multiplayer/ClientLevel;", null, null);
             mv.visitCode();
             mv.visitVarInsn(ALOAD, 0);
-            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "minecraft", "Lnet/minecraft/client/Minecraft;");
+            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "minecraft", "Lnet/minecraft/client/Minecraft;");
             mv.visitFieldInsn(GETFIELD, "net/minecraft/client/Minecraft", "level", "Lnet/minecraft/client/multiplayer/ClientLevel;");
             mv.visitInsn(ARETURN);
             mv.visitMaxs(1, 1);
@@ -100,7 +100,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             MethodVisitor mv = super.visitMethod(ACC_PUBLIC, "attended", "()Z", null, null);
             mv.visitCode();
             mv.visitVarInsn(ALOAD, 0);
-            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "attended", "Z");
+            mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "attended", "Z");
             mv.visitInsn(IRETURN);
             mv.visitMaxs(1, 1);
             mv.visitEnd();
@@ -111,7 +111,7 @@ public class ClientSuggestionProviderMixin extends ClassVisitor implements Opcod
             mv.visitCode();
             mv.visitVarInsn(ALOAD, 0);
             mv.visitInsn(ICONST_1);
-            mv.visitFieldInsn(PUTFIELD, "net/minecraft/client/multiplayer/ClientSuggestionProvider", "attended", "Z");
+            mv.visitFieldInsn(PUTFIELD, "net/minecraft/client/multiplayer/ClientSuggestionContext", "attended", "Z");
             mv.visitInsn(RETURN);
             mv.visitMaxs(2, 1);
             mv.visitEnd();

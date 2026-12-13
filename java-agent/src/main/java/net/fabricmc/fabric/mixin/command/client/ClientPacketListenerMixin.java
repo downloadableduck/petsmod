@@ -1,5 +1,7 @@
 package net.fabricmc.fabric.mixin.command.client;
 
+import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import org.objectweb.asm.*;
 
 import java.util.Arrays;
@@ -48,7 +50,7 @@ public class ClientPacketListenerMixin extends ClassVisitor implements Opcodes {
                 public void visitInsn(int opcode) {
                     if (opcode == RETURN) {
                         mv.visitVarInsn(ALOAD, 0);
-                        mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionProvider;");
+                        mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionContext;");
                         mv.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/impl/command/client/ClientSuggestionProviderExtensions");
                         mv.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/impl/command/client/ClientSuggestionProviderExtensions", "fabric_markAttended", "()V", true);
                     }
@@ -76,49 +78,17 @@ public class ClientPacketListenerMixin extends ClassVisitor implements Opcodes {
                         mv.visitVarInsn(ALOAD, 2);
 
                         mv.visitVarInsn(ALOAD, 0);
-                        mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "registryAccess", "Lnet/minecraft/core/RegistryAccess$Frozen;");
-                        mv.visitVarInsn(ALOAD, 0);
                         mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "enabledFeatures", "Lnet/minecraft/world/flag/FeatureFlagSet;");
                         mv.visitMethodInsn(
                                 INVOKESTATIC,
                                 "net/minecraft/commands/CommandBuildContext",
                                 "simple",
-                                "(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/world/flag/FeatureFlagSet;)Lnet/minecraft/commands/CommandBuildContext;",
+                                "(Lnet/minecraft/world/flag/FeatureFlagSet;)Lnet/minecraft/commands/CommandBuildContext;",
                                 true
                         );
                         mv.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback", "register", "(Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/commands/CommandBuildContext;)V", true);
 
                         mv.visitMethodInsn(INVOKESTATIC, "net/fabricmc/fabric/impl/command/client/ClientCommandInternals", "finalizeInit", "()V", false);
-                    }
-                    super.visitInsn(opcode);
-                }
-            };
-        }
-
-        if (name.equals("handleCommands") && descriptor.equals("(Lnet/minecraft/network/protocol/game/ClientboundCommandsPacket;)V")) {
-            return new MethodVisitor(ASM9, mv) {
-                boolean injectedPacketSet = false;
-
-                @Override
-                public void visitMethodInsn(int opcode, String owner, String methodName, String descriptorStr, boolean isInterface) {
-                    super.visitMethodInsn(opcode, owner, methodName, descriptorStr, isInterface);
-                    if (!injectedPacketSet && methodName.equals("ensureRunningOnSameThread")) {
-                        mv.visitVarInsn(ALOAD, 0);
-                        mv.visitVarInsn(ALOAD, 1);
-                        mv.visitFieldInsn(PUTFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "lastReceivedCommandsPacket", "Lnet/minecraft/network/protocol/game/ClientboundCommandsPacket;");
-                        injectedPacketSet = true;
-                    }
-                }
-
-                @Override
-                public void visitInsn(int opcode) {
-                    if (opcode == RETURN) {
-                        mv.visitVarInsn(ALOAD, 0);
-                        mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "commands", "Lcom/mojang/brigadier/CommandDispatcher;");
-                        mv.visitVarInsn(ALOAD, 0);
-                        mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionProvider;");
-                        mv.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource");
-                        mv.visitMethodInsn(INVOKESTATIC, "net/fabricmc/fabric/impl/command/client/ClientCommandInternals", "addCommands", "(Lcom/mojang/brigadier/CommandDispatcher;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;)V", false);
                     }
                     super.visitInsn(opcode);
                 }
@@ -132,10 +102,10 @@ public class ClientPacketListenerMixin extends ClassVisitor implements Opcodes {
                     super.visitCode();
                     mv.visitVarInsn(ALOAD, 1);
                     mv.visitVarInsn(ALOAD, 0);
-                    mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionProvider;");
+                    mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionContext;");
                     mv.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource");
                     mv.visitVarInsn(ALOAD, 0);
-                    mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "restrictedSuggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionProvider;");
+                    mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "restrictedSuggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionContext;");
                     mv.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource");
                     mv.visitMethodInsn(INVOKESTATIC, "net/fabricmc/fabric/impl/command/client/ClientCommandInternals", "executeCommand", "(Ljava/lang/String;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;)Z", false);
 
@@ -154,7 +124,7 @@ public class ClientPacketListenerMixin extends ClassVisitor implements Opcodes {
                     super.visitCode();
                     mv.visitVarInsn(ALOAD, 1);
                     mv.visitVarInsn(ALOAD, 0);
-                    mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionProvider;");
+                    mv.visitFieldInsn(GETFIELD, "net/minecraft/client/multiplayer/ClientPacketListener", "suggestionsProvider", "Lnet/minecraft/client/multiplayer/ClientSuggestionContext;");
                     mv.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource");
                     mv.visitInsn(ACONST_NULL);
                     mv.visitMethodInsn(INVOKESTATIC, "net/fabricmc/fabric/impl/command/client/ClientCommandInternals", "executeCommand", "(Ljava/lang/String;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;)Z", false);

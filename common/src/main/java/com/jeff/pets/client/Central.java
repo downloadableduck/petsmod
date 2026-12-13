@@ -11,6 +11,7 @@ import com.jeff.pets.PetsInitializer;
 import com.jeff.pets.client.addon.AddonStage;
 import com.jeff.pets.client.addon.PetsModAddons;
 import com.jeff.pets.client.api.ClientCommandRegistrar;
+import com.jeff.pets.client.api.CustomSuggestionProvider;
 import com.jeff.pets.client.api.Loader;
 import com.jeff.pets.client.mixin.ChatAccessor;
 import com.jeff.pets.client.network.NetworkManager;
@@ -82,9 +83,8 @@ public class Central {
     public static final List<String> PIGLIN_SKINS = List.of("piglin", "zombified", "brute");
     public static final List<String> WOLF_SKINS = List.of("pale", "ashen", "black", "chestnut", "rusty", "snowy", "spotted", "striped", "woods");
     public static final List<String> PETS_LIST = new ArrayList<>();
-    public static final SuggestionProvider<ClientSuggestionContext> PETS = (_, builder) ->
-            SuggestionContext.suggest(PETS_LIST, builder);
-    private static final SuggestionProvider<ClientSuggestionContext> ON_OFF = (_, builder) -> SuggestionContext.suggest(new String[]{"off", "on"}, builder);
+    public static final SuggestionProvider<ClientSuggestionContext> PETS = CustomSuggestionProvider.suggest(PETS_LIST).toSuggestionProvider();
+    private static final SuggestionProvider<ClientSuggestionContext> ON_OFF = CustomSuggestionProvider.suggest(List.of("off", "on")).toSuggestionProvider();
     private static final List<String> DUCK_SKINS = List.of("mallard", "pekin", "rubber", "bronze", "silver");
     private static final List<String> CAT_SKINS = List.of("black", "tuxedo", "british shorthair", "calico", "jellie", "ocelot", "persian", "ragdoll", "red", "siamese", "tabby", "white");
     private static final List<String> AXOLOTL_SKINS = List.of("pink", "brown", "gold", "cyan", "blue");
@@ -218,7 +218,7 @@ public class Central {
     public final Collection<String> modsInstalled;
     public final boolean devEnv;
     private final Path configDir;
-    private final SuggestionProvider<ClientSuggestionContext> SKINS = (_, builder) -> {
+    private final SuggestionProvider<ClientSuggestionContext> SKINS = CustomSuggestionProvider.custom((builder) -> {
         String remaining = builder.getRemainingLowerCase();
 
         for (String s : currentSuggestions) {
@@ -228,7 +228,7 @@ public class Central {
         }
 
         return builder.buildFuture();
-    };
+    }).toSuggestionProvider();
 
     private Central(Path dir, String build, Collection<String> modsInstalled, boolean devEnv) {
         this.configDir = dir;
