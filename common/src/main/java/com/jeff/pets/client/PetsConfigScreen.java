@@ -1,3 +1,15 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package com.jeff.pets.client;
 
 import com.jeff.pets.client.enums.*;
@@ -25,7 +37,6 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
-import java.util.Optional;
 
 import static com.jeff.pets.client.Central.CONFIG;
 
@@ -38,17 +49,55 @@ public class PetsConfigScreen extends Screen {
     public AbstractPet entity;
     public DropdownMenu dropdownMenu;
     public DropDownButton petsButton;
+    public SearchBox searchBox;
 
     public PetsConfigScreen() {
         super(Component.empty());
         ticks = 0;
         if (Minecraft.getInstance().level != null) {
-            entity = Utils.getPet(CONFIG.activePet);
+            entity = Utils.getLocalActivePet();
             if (entity != null) {
                 entity.setOwner(Minecraft.getInstance().player);
             }
         }
         this.entityName = Utils.getActivePetName();
+        this.searchBox = new SearchBox(this.getFont(), Component.empty());
+    }
+
+    public static void extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float mouseX, float mouseY, LivingEntity entity) {
+        float centerX = (float) (x0 + x1) / 2.0F;
+        float centerY = (float) (y0 + y1) / 2.0F;
+        float xAngle = (float) Math.atan((double) ((centerX - mouseX) / 40.0F));
+        float yAngle = (float) Math.atan((double) ((centerY - mouseY) / 40.0F));
+        renderEntityInInventoryFollowsAngle(graphics, x0, y0, x1, y1, size, offsetY, xAngle, yAngle, entity);
+    }
+
+    public static void renderEntityInInventoryFollowsAngle(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float xAngle, float yAngle, LivingEntity entity) {
+        Quaternionf rotation = (new Quaternionf()).rotateZ((float) Math.PI);
+        Quaternionf xRotation = (new Quaternionf()).rotateX(yAngle * 20.0F * ((float) Math.PI / 180F));
+        rotation.mul(xRotation);
+        EntityRenderState renderState = EntityPortraitWidget.extractRenderState(entity);
+        if (renderState instanceof LivingEntityRenderState livingRenderState) {
+            livingRenderState.bodyRot = 180.0F + xAngle * 20.0F;
+            livingRenderState.yRot = xAngle * 20.0F;
+            if (livingRenderState.pose != Pose.FALL_FLYING) {
+                livingRenderState.xRot = -yAngle * 20.0F;
+            } else {
+                livingRenderState.xRot = 0.0F;
+            }
+
+            livingRenderState.boundingBoxWidth /= livingRenderState.scale;
+            livingRenderState.boundingBoxHeight /= livingRenderState.scale;
+            livingRenderState.scale = 1.0F;
+        }
+
+        Vector3f translation = new Vector3f(0.0F, renderState.boundingBoxHeight / 2.0F + offsetY, 0.0F);
+        graphics.entity(renderState, (float) size, translation, rotation, xRotation, x0, y0, x1, y1);
+    }
+
+    public static void renderBackground(GuiGraphicsExtractor extractor, int color) {
+        Window window = Minecraft.getInstance().getWindow();
+        extractor.blit(GuiPipeline.TEXTURED, Utils.withModNamespace("textures/gui/background_" + Theme.getTheme().toString() + ".png"), 0, 0, 0, 0, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 864, 360, 864, 360, color);
     }
 
     @Override
@@ -82,7 +131,7 @@ public class PetsConfigScreen extends Screen {
         int x = ((this.width - font.width(CONFIG.activePet)) - (this.width / 2));
         int y = this.height - this.font.lineHeight - 15;
         //this.panorama.extractRenderState(graphics, this.width, this.height, true);
-        graphics.blit(GuiPipeline.TEXTURED, Utils.withModNamespace("textures/gui/background.png"), 0, 0, 0, 0, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 128, 128, 128, 128, color);
+        renderBackground(graphics, color);
         graphics.text(this.font, Component.translatable("message.pets-mod.screen.your-selected-pet-is"), (this.width - font.width(Component.translatable("message.pets-mod.screen.your-selected-pet-is"))) / 2, this.height - this.font.lineHeight - 35, color);
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
@@ -99,7 +148,6 @@ public class PetsConfigScreen extends Screen {
             Component component = Component.translatable("message.pets-mod.screen.could-not-load-pet").withStyle(ChatFormatting.RED);
             graphics.text(Minecraft.getInstance().font, component, this.width / 2 - this.font.width(component) / 2, this.height / 2, color);
         }
-        DropdownMenu.search.ifPresent(this::addRenderableWidget);
     }
 
     @Override
@@ -124,6 +172,7 @@ public class PetsConfigScreen extends Screen {
         this.addRenderableWidget(new PanelButton(this.width / 2 + 45, 0, 70, 20, Component.translatable("message.pets-mod.screen.other"), (_) -> Minecraft.getInstance().gui.setScreen(new OtherConfigScreen(this)), this, () -> Minecraft.getInstance().gui.screen() instanceof OtherConfigScreen));
         this.addRenderableWidget(new PanelButton(this.width / 2 - 115, 0, 70, 20, Component.translatable("message.pets-mod.screen.keybinding"), (_) -> Minecraft.getInstance().gui.setScreen(new KeyBindingsConfigScreen(this)), this, () -> false));
         this.addRenderableWidget(new ExitButton(this, 10, 10, 80, 20));
+        this.addRenderableWidget(this.searchBox);
     }
 
     @Override
@@ -173,13 +222,13 @@ public class PetsConfigScreen extends Screen {
             case "shulker" -> ShulkerSkins.normal;
             case null, default -> BlankEnum.no_skins_are_available;
         };
-        DropdownMenu menu = new DropdownMenu(this, this.convertToList(enu), Type.SKIN);
-        this.dropdownMenu = menu;
-        return menu;
+        return new DropdownMenu(this, this.convertToList(enu), Type.SKIN);
     }
 
     public DropdownMenu getPetsMenu() {
-        return new DropdownMenu(this, this.convertToList(PetList.duck), Type.PET);
+        DropdownMenu menu = new DropdownMenu(this, this.convertToList(PetList.duck), Type.PET);
+        this.dropdownMenu = menu;
+        return menu;
     }
 
     public DropdownMenu getKeyBindingMenu() {
@@ -212,7 +261,7 @@ public class PetsConfigScreen extends Screen {
     public void onActualClose() {
         super.onClose();
         Central.get().saveConfig();
-        DropdownMenu.search = Optional.empty();
+        this.searchBox.setVisible(false);
     }
 
     @Override
@@ -221,36 +270,5 @@ public class PetsConfigScreen extends Screen {
         this.getPetsMenu().onScroll(scrollY < 0);
         this.getDropDownMenu().onScroll(scrollY < 0);
         return bl;
-    }
-
-    public static void extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float mouseX, float mouseY, LivingEntity entity) {
-        float centerX = (float)(x0 + x1) / 2.0F;
-        float centerY = (float)(y0 + y1) / 2.0F;
-        float xAngle = (float)Math.atan((double)((centerX - mouseX) / 40.0F));
-        float yAngle = (float)Math.atan((double)((centerY - mouseY) / 40.0F));
-        renderEntityInInventoryFollowsAngle(graphics, x0, y0, x1, y1, size, offsetY, xAngle, yAngle, entity);
-    }
-
-    public static void renderEntityInInventoryFollowsAngle(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float xAngle, float yAngle, LivingEntity entity) {
-        Quaternionf rotation = (new Quaternionf()).rotateZ((float)Math.PI);
-        Quaternionf xRotation = (new Quaternionf()).rotateX(yAngle * 20.0F * ((float)Math.PI / 180F));
-        rotation.mul(xRotation);
-        EntityRenderState renderState = EntityPortraitWidget.extractRenderState(entity);
-        if (renderState instanceof LivingEntityRenderState livingRenderState) {
-            livingRenderState.bodyRot = 180.0F + xAngle * 20.0F;
-            livingRenderState.yRot = xAngle * 20.0F;
-            if (livingRenderState.pose != Pose.FALL_FLYING) {
-                livingRenderState.xRot = -yAngle * 20.0F;
-            } else {
-                livingRenderState.xRot = 0.0F;
-            }
-
-            livingRenderState.boundingBoxWidth /= livingRenderState.scale;
-            livingRenderState.boundingBoxHeight /= livingRenderState.scale;
-            livingRenderState.scale = 1.0F;
-        }
-
-        Vector3f translation = new Vector3f(0.0F, renderState.boundingBoxHeight / 2.0F + offsetY, 0.0F);
-        graphics.entity(renderState, (float)size, translation, rotation, xRotation, x0, y0, x1, y1);
     }
 }

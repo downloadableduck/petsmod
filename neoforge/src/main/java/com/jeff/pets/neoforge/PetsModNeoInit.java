@@ -1,54 +1,48 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package com.jeff.pets.neoforge;
 
 import com.jeff.pets.PetsInitializer;
 import com.jeff.pets.PetsSounds;
 import com.jeff.pets.client.Central;
 import com.jeff.pets.client.PetsClientInitializer;
-import com.jeff.pets.client.PetsConfigScreen;
 import com.jeff.pets.client.api.Loader;
 import com.jeff.pets.client.autoupdate.AutoUpdater;
 import com.jeff.pets.client.network.PetsNetworked;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.commands.CommandBox;
-import net.minecraft.commands.suggestions.CustomSuggestion;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
-import net.neoforged.accesstransformer.AccessTransformer;
-import net.neoforged.accesstransformer.parser.Target;
-import net.neoforged.accesstransformer.parser.Transformation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.EventBus;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.EntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import org.objectweb.asm.tree.MethodNode;
 
 import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.List;
-import java.util.Set;
 
 import static com.mojang.text2speech.Narrator.LOGGER;
 
@@ -62,6 +56,11 @@ public final class PetsModNeoInit {
     @SubscribeEvent
     public static void onInit(FMLClientSetupEvent event) {
         Central.instantiate(new Loader() {
+            @Override
+            public String name() {
+                return "neoforge";
+            }
+
             @Override
             public Path configDir() {
                 return Minecraft.getInstance().gameDirectory.toPath().resolve("config");

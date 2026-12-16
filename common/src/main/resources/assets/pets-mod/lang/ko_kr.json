@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "업데이트 다운로드 완료",
   "message.pets-mod.restart-game": "변경 사항을 적용하려면 게임을 다시 시작하세요.",
   "message.pets-mod.uri-null": "URI가 비어 있습니다(null).",
-  "message.pets-mod.download-link-not-found": "파일 다운로드 링크를 찾을 수 없습니다."
+  "message.pets-mod.download-link-not-found": "파일 다운로드 링크를 찾을 수 없습니다.",
+  "option.pets-mod.use-polished-theme": "Polished Theme을 사용할까요?",
+  "message.pets-mod.new-and-improved": "0.8.9에서 도입된 새롭고 개선된 룩을 사용하세요. 옛날 클래식 테마를 쓰려면 끄세요."
 }

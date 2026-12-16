@@ -1,3 +1,15 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package com.jeff.pets.client.enums;
 
 import net.minecraft.client.Minecraft;
@@ -7,15 +19,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
-import static org.lwjgl.sdl.SDLMouse.SDL_BUTTON_RIGHT;
-import static org.lwjgl.sdl.SDLMouse.SDL_GetMouseState;
-
 public enum Action implements EnumImpl {
     Off(() -> false),
     Right_Click(() -> {
         if (shouldReturn()) return false;
-        int buttonState = SDL_GetMouseState(null, null);
-        boolean isRightPressed = (buttonState & 1 << (SDL_BUTTON_RIGHT - 1)) != 0;
+        boolean isRightPressed = Minecraft.getInstance().options.keyUse.isDown();
         return isRightPressed && Objects.requireNonNull(Minecraft.getInstance().player).getItemInHand(InteractionHand.MAIN_HAND).isEmpty();
     }),
     Right_Click_and_Jump(() -> {

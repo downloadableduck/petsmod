@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "更新下载成功",
   "message.pets-mod.restart-game": "请重启游戏以应用更改。",
   "message.pets-mod.uri-null": "URI 为空",
-  "message.pets-mod.download-link-not-found": "找不到该文件的下载链接。"
+  "message.pets-mod.download-link-not-found": "找不到该文件的下载链接。",
+  "option.pets-mod.use-polished-theme": "使用Polished Theme？",
+  "message.pets-mod.new-and-improved": "使用我们在 0.8.9 中引入的新和改进版外观。关闭后切换到经典主题。"
 }

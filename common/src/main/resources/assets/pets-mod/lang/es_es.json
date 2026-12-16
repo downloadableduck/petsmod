@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "Actualización descargada correctamente",
   "message.pets-mod.restart-game": "Reinicia el juego para aplicar los cambios.",
   "message.pets-mod.uri-null": "La URI es nula",
-  "message.pets-mod.download-link-not-found": "No se ha podido encontrar el enlace de descarga del archivo."
+  "message.pets-mod.download-link-not-found": "No se ha podido encontrar el enlace de descarga del archivo.",
+  "option.pets-mod.use-polished-theme": "¿Usar Polished Theme?",
+  "message.pets-mod.new-and-improved": "Utiliza nuestro nuevo y mejorado aspecto introducido en la versión 0.8.9. Desactiva para usar el antiguo tema clásico."
 }

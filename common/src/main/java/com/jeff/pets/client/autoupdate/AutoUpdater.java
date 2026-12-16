@@ -1,8 +1,22 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package com.jeff.pets.client.autoupdate;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.jeff.pets.client.Central;
 import com.jeff.pets.client.autoupdate.impl.CustomClickEvent;
-import com.jeff.pets.client.autoupdate.impl.Holder;
 import com.jeff.pets.client.autoupdate.impl.PetsModToast;
 import net.minecraft.ChatFormatting;
 import net.minecraft.SharedConstants;
@@ -21,6 +35,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -36,17 +51,25 @@ public class AutoUpdater {
     public static Logger LOGGER = LoggerFactory.getLogger("Pets Mod Updater");
 
     public static void checkForAutoUpdate() {
-        HttpRequest request = HttpRequest.newBuilder(URI.create("https://petsmod.com/update.json")).build();
+        String loader = URLEncoder.encode("[\"" + getModloader() + "\"]", StandardCharsets.UTF_8);
+        String gameVersion = URLEncoder.encode("[\"" + getMinecraftVersion() + "\"]", StandardCharsets.UTF_8);
+        String url = String.format("https://api.modrinth.com/v2/project/pets-mod/version?loaders=%s&game_versions=%s&include_changelog=false", loader, gameVersion);
+        LOGGER.info("The URI is: " + url);
+
+        HttpRequest request = HttpRequest.newBuilder(URI.create(url)).build();
         client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(HttpResponse::body)
                 .thenAccept((string) -> {
-                    Holder holder = parseHolder(string);
-                    if (isUpdateAvailable(holder)) {
-                        if (!holder.getModVersion().equals(CONFIG.dismissedVersion)) {
+                    JsonArray versions = JsonParser.parseString(string).getAsJsonArray();
+                    JsonObject latest = versions.get(0).getAsJsonObject();
+                    String build = latest.get("version_number").getAsString().split("-")[0];
+                    String id = latest.get("id").getAsString();
+                    if (isUpdateAvailable(build)) {
+                        if (!build.equals(CONFIG.dismissedVersion)) {
                             CONFIG.hasNotifiedOfMostRecentUpdate = false;
                         }
                         if (!CONFIG.hasNotifiedOfMostRecentUpdate) {
-                            holder.pingURI().thenRun(() -> Minecraft.getInstance().execute(() -> notifyPlayer(holder)));
+                            Minecraft.getInstance().execute(() -> notifyPlayer(build, URI.create("https://cdn.modrinth.com/data/WwqTyEtB/versions/" + id + "/pets-mod-" + build + "-" + getMinecraftVersion() + "-" + getModloader().replace("neoforge", "neo") + ".jar?mr_download_reason=standalone"), URI.create("https://modrinth.com/mod/pets-mod/version/" + id)));
                             CONFIG.hasNotifiedOfMostRecentUpdate = true;
                         }
                     }
@@ -60,47 +83,38 @@ public class AutoUpdater {
         return Central.get().petsModBuild;
     }
 
+    public static String getModloader() {
+        return Central.get().loaderName;
+    }
+
     public static String getMinecraftVersion() {
         return SharedConstants.getCurrentVersion().name();
     }
 
-    public static Component getUpdateMessage(Holder holder) {
-        MutableComponent message = Component.translatable("message.pets-mod.update-available", Component.literal(holder.getModVersion()).withStyle(ChatFormatting.GREEN));
+    public static Component getUpdateMessage(String build, URI downloadURI, URI versionURI) {
+        MutableComponent message = Component.translatable("message.pets-mod.update-available", Component.literal(build).withStyle(ChatFormatting.GREEN));
         MutableComponent download = Component.translatable("message.pets-mod.auto-install").withStyle((s) ->
-                s.withClickEvent(new CustomClickEvent(() -> downloadAndUpdate(holder, holder.getDownloadURL()))).withHoverEvent(new HoverEvent.ShowText(Component.translatable("message.description.pets-mod.auto-install"))));
-        MutableComponent view = Component.translatable("message.pets-mod.view").withStyle((s) -> s.withClickEvent(new ClickEvent.OpenUrl(holder.getVersionPage())).withHoverEvent(new HoverEvent.ShowText(Component.translatable("message.description.pets-mod.view"))));
+                s.withClickEvent(new CustomClickEvent(() -> downloadAndUpdate(build, downloadURI))).withHoverEvent(new HoverEvent.ShowText(Component.translatable("message.description.pets-mod.auto-install"))));
+        MutableComponent view = Component.translatable("message.pets-mod.view").withStyle((s) -> s.withClickEvent(new ClickEvent.OpenUrl(versionURI)).withHoverEvent(new HoverEvent.ShowText(Component.translatable("message.description.pets-mod.view"))));
         MutableComponent dismiss = Component.translatable("message.pets-mod.dismiss").withStyle((s) -> s.withClickEvent(new CustomClickEvent(() -> {
             Objects.requireNonNull(Minecraft.getInstance().player).sendSystemMessage(Component.translatable("message.pets-mod.dismissed"));
             CONFIG.hasNotifiedOfMostRecentUpdate = true;
-            CONFIG.dismissedVersion = holder.getModVersion();
+            CONFIG.dismissedVersion = build;
             Central.get().saveConfig();
         })).withHoverEvent(new HoverEvent.ShowText(Component.translatable("message.description.pets-mod.dismiss"))));
         return message.append(download).append(view).append(dismiss);
     }
 
-    public static Holder parseHolder(String string) {
-        Holder holder = Central.GSON.fromJson(string, Holder.class);
-        if (holder == null) return Holder.of("0", new String[]{});
-        return holder;
+    public static boolean isUpdateAvailable(String latestVersion) {
+        return compare(latestVersion, getPetsModVersion()) > 0;
     }
 
-    public static boolean isUpdateAvailable(Holder holder) {
-        String[] versions = holder.getMinecraftVersions();
-        String modVersion = holder.getModVersion();
-        for (String version : versions) {
-            if (Objects.equals(version, getMinecraftVersion()) && compare(modVersion, getPetsModVersion()) > 0) {
-                return true;
-            }
-        }
-        return false;
+    public static void notifyPlayer(String build, URI downloadURI, URI versionPage) {
+        Objects.requireNonNull(Minecraft.getInstance().player).sendSystemMessage(getUpdateMessage(build, downloadURI, versionPage));
     }
 
-    public static void notifyPlayer(Holder holder) {
-        Objects.requireNonNull(Minecraft.getInstance().player).sendSystemMessage(getUpdateMessage(holder));
-    }
-
-    public static void downloadAndUpdate(Holder holder, URI uri) {
-        String fileName = holder.putTogetherFileName();
+    public static void downloadAndUpdate(String build, URI uri) {
+        String fileName = "pets-mod-" + build + "-" + getMinecraftVersion() + "-" + getModloader().replace("neoforge", "neo") + ".jar";
         fileName = URLDecoder.decode(fileName, StandardCharsets.UTF_8);
 
         Path modsDir = Path.of(Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().toString(), "mods");
@@ -117,6 +131,7 @@ public class AutoUpdater {
                         successDownload();
                     } else {
                         failDownload(String.valueOf(response.statusCode()), String.valueOf(response.statusCode()));
+                        path.toFile().delete();
                     }
                 } catch (IOException | InterruptedException e) {
                     failDownload(e.toString(), e.getMessage());
@@ -125,7 +140,7 @@ public class AutoUpdater {
                 failDownload(Component.translatable("message.pets-mod.uri-null").toString(), Component.translatable("message.pets-mod.download-link-not-found").toString());
             }
         }
-        LOGGER.info("uri:{}", holder.getDownloadURL());
+        LOGGER.info("uri:{}", uri);
     }
 
     public static int compare(String targetVersion, String modVersion) {

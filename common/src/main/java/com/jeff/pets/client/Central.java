@@ -1,7 +1,13 @@
-/**
- * so this file got a little messed up and I had to restore it from an earlier save, but that was
- * inside a JAR, so this was re-created from the de-compiled bytecode, which is why it is
- * a little wierd.
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
 package com.jeff.pets.client;
@@ -15,6 +21,7 @@ import com.jeff.pets.client.api.CustomSuggestionProvider;
 import com.jeff.pets.client.api.Loader;
 import com.jeff.pets.client.mixin.ChatAccessor;
 import com.jeff.pets.client.network.NetworkManager;
+import com.jeff.pets.mob.AbstractPet;
 import com.jeff.pets.mob.aprilfools.*;
 import com.jeff.pets.mob.custom.aprilfools.Head;
 import com.jeff.pets.mob.custom.aquatic.DumboOctopus;
@@ -44,7 +51,6 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientSuggestionContext;
-import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -63,6 +69,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
+ * so this file got a little messed up and I had to restore it from an earlier save, but that was
+ * inside a JAR, so this was re-created from the de-compiled bytecode, which is why it is
+ * a little wierd.
+ *  <br> <br>
  * This class is the "central" of the logic that despawns, spawns, and swaps out pets, as well as creating all the commands.
  * It contains important logic and methods to manage the pets, additionally
  * running the setup logic in the {@link #onInitializeClient()} method.
@@ -72,7 +82,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class Central {
 
-    public static boolean hasDeserializationExecuted;
     public static final List<Entity> summonedEntity = new ArrayList<>();
     public static final CopyOnWriteArrayList<String> currentSuggestions = new CopyOnWriteArrayList<>();
     public static final List<String> BEE_SKINS = List.of("happy", "angry");
@@ -109,6 +118,7 @@ public class Central {
     private static final List<String> TRAITOR_SKINS = List.of("desert", "jungle", "plains", "savanna", "snowy", "swamp", "taiga");
     private static final List<String> DUMBO_OCTOPUS_SKINS = List.of("yellow", "red", "blue", "green", "orange", "pink");
     private static final List<String> EMPTY_LIST = List.of();
+    public static boolean hasDeserializationExecuted;
     public static Gson GSON = new Gson();
     public static Central INSTANCE;
     public static PetsConfig CONFIG;
@@ -217,6 +227,7 @@ public class Central {
     public final String petsModBuild;
     public final Collection<String> modsInstalled;
     public final boolean devEnv;
+    public final String loaderName;
     private final Path configDir;
     private final SuggestionProvider<ClientSuggestionContext> SKINS = CustomSuggestionProvider.custom((builder) -> {
         String remaining = builder.getRemainingLowerCase();
@@ -230,7 +241,8 @@ public class Central {
         return builder.buildFuture();
     }).toSuggestionProvider();
 
-    private Central(Path dir, String build, Collection<String> modsInstalled, boolean devEnv) {
+    private Central(String loaderName, Path dir, String build, Collection<String> modsInstalled, boolean devEnv) {
+        this.loaderName = loaderName;
         this.configDir = dir;
         this.petsModBuild = build;
         this.modsInstalled = modsInstalled;
@@ -241,7 +253,7 @@ public class Central {
     public static void instantiate(Loader loader) {
         if (INSTANCE != null)
             throw new IllegalArgumentException("Central is supposed to be a singleton instance! Do not reinstantiate it.");
-        new Central(loader.configDir(), loader.build(), loader.modsInstalled(), loader.devEnv());
+        new Central(loader.name(), loader.configDir(), loader.build(), loader.modsInstalled(), loader.devEnv());
     }
 
     public static Central get() {
@@ -1129,7 +1141,10 @@ public class Central {
     }
 
     public static void onGetInVehicle() {
-        Utils.getLocalActivePet().startRiding(Minecraft.getInstance().player);
+        AbstractPet pet = Utils.getLocalActivePet();
+        if (pet != null) {
+            Utils.getLocalActivePet().startRiding(Minecraft.getInstance().player);
+        }
     }
 
     public void saveConfig() {
@@ -1427,15 +1442,15 @@ public class Central {
         PetsModAddons.forEachAddedSetting((string, field) -> {
             root.getChild("settings").addChild(
                     registrar.getDispatcher().register(LiteralArgumentBuilder.<ClientSuggestionContext>literal(string)
-                    .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
-                            .executes(context -> {
-                                try {
-                                    field.set(null, context.getArgument("toggle", boolean.class));
-                                } catch (IllegalAccessException e) {
-                                    throw new RuntimeException(e);
-                                }
-                                return 1;
-                            }))));
+                            .then(RequiredArgumentBuilder.<ClientSuggestionContext, Boolean>argument("toggle", BoolArgumentType.bool())
+                                    .executes(context -> {
+                                        try {
+                                            field.set(null, context.getArgument("toggle", boolean.class));
+                                        } catch (IllegalAccessException e) {
+                                            throw new RuntimeException(e);
+                                        }
+                                        return 1;
+                                    }))));
         });
     }
 
