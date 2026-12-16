@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "Mise à jour téléchargée avec succès",
   "message.pets-mod.restart-game": "Redémarrez votre jeu pour appliquer les modifications.",
   "message.pets-mod.uri-null": "L'URI est nulle",
-  "message.pets-mod.download-link-not-found": "Le lien de téléchargement du fichier est introuvable."
+  "message.pets-mod.download-link-not-found": "Le lien de téléchargement du fichier est introuvable.",
+  "option.pets-mod.use-polished-theme": "Utiliser un thème poli?",
+  "message.pets-mod.new-and-improved": "Utilisez notre nouveau look amélioré introduit en 0.8.9. Désactivez pour utiliser l'ancien thème classique. "
 }

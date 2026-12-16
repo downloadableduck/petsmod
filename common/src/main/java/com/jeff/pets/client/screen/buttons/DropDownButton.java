@@ -1,6 +1,7 @@
 package com.jeff.pets.client.screen.buttons;
 
 import com.jeff.pets.client.PetsConfigScreen;
+import com.jeff.pets.client.enums.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.InputWithModifiers;
@@ -33,11 +34,13 @@ public class DropDownButton extends Button {
         if (this.opened) {
             DropdownMenu menu = this.screen.getCorrectMenuForCase(this.type);
             menu.name = this.name;
-            menu.extractRenderState(graphics, mouseX, mouseY, this.getX(), this.getY() - 15);
+            menu.extractRenderState(graphics, graphics.mouseX(), graphics.mouseY(), this.getX(), this.getY() - 15);
+            this.screen.searchBox.setVisible(true);
+        } else {
+            this.screen.searchBox.setVisible(false);
         }
-        DropdownMenu.search.ifPresent(search -> search.setVisible(this.opened));
-        Identifier id = this.isHovered() ? Identifier.fromNamespaceAndPath(MOD_ID, "dark_button_highlighted") : Identifier.fromNamespaceAndPath(MOD_ID, "dark_button");
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, this.getX(), this.getY(), this.width, this.height, screen.button.color);
+        Identifier id = this.isHovered() ? Identifier.fromNamespaceAndPath(MOD_ID, Theme.getTheme().toString() + "/dark_button_highlighted") : Identifier.fromNamespaceAndPath(MOD_ID, Theme.getTheme().toString() + "/dark_button");
+        graphics.blitSprite(GuiPipeline.TEXTURED, id, this.getX(), this.getY(), this.width, this.height, screen.button.color);
         graphics.text(screen.getFont(), this.message, this.getX() + this.width / 2 - this.screen.getFont().width(this.message) / 2, this.getY() + 6, this.screen.button.color);
     }
 

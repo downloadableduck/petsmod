@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "Обновление успешно загружено",
   "message.pets-mod.restart-game": "Перезапустите игру, чтобы применить изменения.",
   "message.pets-mod.uri-null": "URI не задан (null)",
-  "message.pets-mod.download-link-not-found": "Не удалось найти ссылку для скачивания файла."
+  "message.pets-mod.download-link-not-found": "Не удалось найти ссылку для скачивания файла.",
+  "option.pets-mod.use-polished-theme": "Использовать отполированную тему?",
+  "message.pets-mod.new-and-improved": "Используйте наш новый и улучшенный вид, введённый в версии 0.8.9. Переключитесь на старую классическую тему.»"
 }

@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "アップデートのダウンロードに成功しました",
   "message.pets-mod.restart-game": "変更を適用するには、ゲームを再起動してください。",
   "message.pets-mod.uri-null": "URIがnullです",
-  "message.pets-mod.download-link-not-found": "ファイルのダウンロードリンクが見つかりませんでした。"
+  "message.pets-mod.download-link-not-found": "ファイルのダウンロードリンクが見つかりませんでした。",
+  "option.pets-mod.use-polished-theme": "ポリッシュドテーマを使うか?",
+  "message.pets-mod.new-and-improved": "0.8.9で導入された新しく改善された外観を使用してください。昔のクラシックテーマを使えるように切り替えておきます。」"
 }

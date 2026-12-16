@@ -1,3 +1,15 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package com.jeff.pets.client.screen.buttons;
 
 
@@ -7,6 +19,7 @@ import com.jeff.pets.client.Utils;
 import com.jeff.pets.client.addon.PetsModAddons;
 import com.jeff.pets.client.enums.Action;
 import com.jeff.pets.client.enums.BlankEnum;
+import com.jeff.pets.client.enums.Theme;
 import com.jeff.pets.client.network.NetworkManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -18,7 +31,6 @@ import net.minecraft.util.FormattedCharSequence;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import static com.jeff.pets.client.Central.CONFIG;
 import static org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LMASK;
@@ -27,7 +39,6 @@ import static org.lwjgl.sdl.SDLMouse.SDL_GetMouseState;
 
 public class DropdownMenu {
 
-    public static Optional<SearchBox> search = Optional.empty();
     static int min;
     static int max;
     static int petMin;
@@ -40,6 +51,7 @@ public class DropdownMenu {
 
     public DropdownMenu(PetsConfigScreen screen, ArrayList<String> values, Type type) {
         this.values = values;
+        this.screen = screen;
         PetsModAddons.forEachAddedPet((_, petValue, _, _, _, petSkin) -> {
             if (type == Type.PET) {
                 this.values.add(petValue);
@@ -51,12 +63,12 @@ public class DropdownMenu {
             }
         });
         this.values.sort((e1, e2) -> e2.compareToIgnoreCase(e1));
-        search.ifPresent(searchBox -> this.values.removeIf(string -> {
-            if (searchBox.getValue().isEmpty() || SearchBox.search.contains(searchBox.getValue())) return false;
-            return !string.toLowerCase().replaceAll("_", " ").contains(searchBox.getValue());
-        }));
+        this.values.removeIf(string -> {
+            if (screen.searchBox.getValue().isEmpty() || SearchBox.search.contains(screen.searchBox.getValue()))
+                return false;
+            return !string.toLowerCase().replaceAll("_", " ").contains(screen.searchBox.getValue());
+        });
         this.color = screen.button.color;
-        this.screen = screen;
         this.type = type;
         if (this.type == Type.PET) {
             if (petMax > this.values.size() || petMin < 0 || petMax == 0) {
@@ -70,9 +82,9 @@ public class DropdownMenu {
             }
         }
 
-        if (search.isEmpty()) {
+        if (!screen.searchBox.isVisible()) {
             if (this.type == Type.PET) {
-                search = Optional.of(new SearchBox(Minecraft.getInstance().font, Component.empty(), this.screen.button.color));
+                screen.searchBox.setVisible(true);
             }
         }
     }
@@ -149,7 +161,7 @@ public class DropdownMenu {
             }
         }
         int finalTopY = topY;
-        search.ifPresent(searchBox -> {
+        screen.searchBox.ifVisible(searchBox -> {
             if (this.type == Type.PET) {
                 searchBox.setX(x);
                 if (finalTopY - searchBox.getHeight() == -13) {
@@ -191,8 +203,8 @@ public class DropdownMenu {
     }
 
     public Identifier getTexture(String value, boolean hovered) {
-        Identifier selected = Utils.withModNamespace("dropdown_menu_slot_selected");
-        Identifier id = hovered ? Utils.withModNamespace("dropdown_menu_slot_highlighted") : Utils.withModNamespace("dropdown_menu_slot");
+        Identifier selected = Utils.withModNamespace(Theme.getTheme().toString() + "/dropdown_menu_slot_selected");
+        Identifier id = hovered ? Utils.withModNamespace(Theme.getTheme().toString() + "/dropdown_menu_slot_highlighted") : Utils.withModNamespace(Theme.getTheme().toString() + "/dropdown_menu_slot");
         if (this.type == Type.KEYBIND) {
             return switch (this.name.toLowerCase()) {
                 case "interact" -> {
@@ -217,11 +229,11 @@ public class DropdownMenu {
             };
         } else if (this.type == Type.SKIN && !value.equals("not_a_skin")) {
             if (Utils.getActivePetSkin().equals(value)) {
-                return Utils.withModNamespace("dropdown_menu_slot_selected");
+                return Utils.withModNamespace(Theme.getTheme().toString() + "/dropdown_menu_slot_selected");
             }
         } else if (this.type == Type.PET) {
             if (CONFIG.activePet.equals(value)) {
-                return Utils.withModNamespace("dropdown_menu_slot_selected");
+                return Utils.withModNamespace(Theme.getTheme().toString() + "/dropdown_menu_slot_selected");
             }
         }
         return id;

@@ -63,5 +63,7 @@
   "message.pets-mod.download-succeeded": "更新下載成功",
   "message.pets-mod.restart-game": "請重新啟動遊戲以套用變更。",
   "message.pets-mod.uri-null": "URI 為空",
-  "message.pets-mod.download-link-not-found": "找不到該檔案的下載連結。"
+  "message.pets-mod.download-link-not-found": "找不到該檔案的下載連結。",
+  "option.pets-mod.use-polished-theme": "用Polished Theme？",
+  "message.pets-mod.new-and-improved": "用我哋喺 0.8.9 引入嘅新同改良版外觀。 關閉後用返舊經典主題。"
 }

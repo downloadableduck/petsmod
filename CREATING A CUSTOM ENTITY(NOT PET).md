@@ -298,7 +298,7 @@ public class ExampleEntity {
 However, if you try breeding the entity in-game, you will see that it does not try to breed - this is because we haven't
 registered a new `BreedGoal` which makes the entity _want_ to breed.
 > TIP: If you want the player to follow the entity while it is holding the item used to breed it, you should add a new
-`TemptGoal`.
+> `TemptGoal`.
 
 `src/main/java/[your package]/ExampleEntity.java`
 

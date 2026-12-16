@@ -1,3 +1,15 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 package com.jeff.pets.client.addon;
 
 import com.jeff.pets.client.Central;
@@ -147,6 +159,24 @@ public class PetsModAddons {
     }
 
     /**
+     * Helper so you don't have to add a try/catch block every time
+     */
+    public static Field getField(Class<?> clazz, String string) {
+        try {
+            return clazz.getDeclaredField(string);
+        } catch (NoSuchFieldException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * @see PetsModAddons#getField(Class, String)
+     */
+    public static Field getField(Object obj, String string) {
+        return getField(obj.getClass(), string);
+    }
+
+    /**
      * The standard method to add a pet. Generally you would want to call it in
      * {@link ClientModInitializer#onInitializeClient}
      * <h1>Example Usage </h1>
@@ -198,17 +228,23 @@ public class PetsModAddons {
         return this;
     }
 
-    /**Allows you to add a custom field to serialize into {@link PetsConfig}
-     * @param field The field to serialize*/
+    /**
+     * Allows you to add a custom field to serialize into {@link PetsConfig}
+     *
+     * @param field The field to serialize
+     */
     public PetsModAddons addSerializableField(@NotNull Field field) {
         this.fieldsList.add(field);
         return this;
     }
 
-    /**Allows you to add a setting which can be accessed via {@code /pet settings settingName}.
+    /**
+     * Allows you to add a setting which can be accessed via {@code /pet settings settingName}.
      * The {@code settingField} parameter should be serialized in {@link PetsModAddons#addSerializableField(Field)}.
-     * @param settingName The name of the setting (what comes directly after /pet settings)
-     * @param settingField A boolean field that represents the setting*/
+     *
+     * @param settingName  The name of the setting (what comes directly after /pet settings)
+     * @param settingField A boolean field that represents the setting
+     */
     public PetsModAddons addSetting(String settingName, Field settingField) {
         try {
             if (!(settingField.get(null) instanceof Boolean)) {
@@ -219,19 +255,5 @@ public class PetsModAddons {
             throw new RuntimeException(e);
         }
         return this;
-    }
-
-    /**Helper so you don't have to add a try/catch block every time*/
-    public static Field getField(Class<?> clazz, String string) {
-        try {
-            return clazz.getDeclaredField(string);
-        } catch (NoSuchFieldException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**@see PetsModAddons#getField(Class, String) */
-    public static Field getField(Object obj, String string) {
-        return getField(obj.getClass(), string);
     }
 }
