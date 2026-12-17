@@ -1,3 +1,15 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2026 downloadableduck
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 /**
  * so this file got a little messed up and I had to restore it from an earlier save, but that was
  * inside a JAR, so this was re-created from the de-compiled bytecode, which is why it is
@@ -219,6 +231,7 @@ public class Central {
     public final Collection<String> modsInstalled;
     public final boolean devEnv;
     private final Path configDir;
+    public final String loaderName;
     private final SuggestionProvider<ClientSuggestionProvider> SKINS = (_, builder) -> {
         String remaining = builder.getRemainingLowerCase();
 
@@ -231,8 +244,9 @@ public class Central {
         return builder.buildFuture();
     };
 
-    private Central(Path dir, String build, Collection<String> modsInstalled, boolean devEnv) {
+    private Central(String loaderName, Path dir, String build, Collection<String> modsInstalled, boolean devEnv) {
         this.configDir = dir;
+        this.loaderName = loaderName;
         this.petsModBuild = build;
         this.modsInstalled = modsInstalled;
         this.devEnv = devEnv;
@@ -242,7 +256,7 @@ public class Central {
     public static void instantiate(Loader loader) {
         if (INSTANCE != null)
             throw new IllegalArgumentException("Central is supposed to be a singleton instance! Do not reinstantiate it.");
-        new Central(loader.configDir(), loader.build(), loader.modsInstalled(), loader.devEnv());
+        new Central(loader.name(), loader.configDir(), loader.build(), loader.modsInstalled(), loader.devEnv());
     }
 
     public static Central get() {

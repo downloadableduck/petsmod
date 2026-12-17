@@ -18,7 +18,6 @@ import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -37,10 +36,10 @@ public class OtherConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         Window window = Minecraft.getInstance().getWindow();
         graphics.pose().pushMatrix();
-        super.extractBackground(graphics);
+        super.extractBackground(graphics, mouseX, mouseY, a);
         PetsConfigScreen.renderBackground(graphics, this.screen.button.color);
         graphics.pose().popMatrix();
     }

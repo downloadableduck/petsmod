@@ -34,8 +34,8 @@ public class KeyBindingsConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor extractor) {
-        super.extractBackground(extractor);
+    public void extractBackground(@NotNull GuiGraphicsExtractor extractor, int mouseX, int mouseY, float a) {
+        super.extractBackground(extractor, mouseX, mouseY, a);
         Window window = Minecraft.getInstance().getWindow();
         extractor.pose().pushMatrix();
         PetsConfigScreen.renderBackground(extractor, this.screen.button.color);

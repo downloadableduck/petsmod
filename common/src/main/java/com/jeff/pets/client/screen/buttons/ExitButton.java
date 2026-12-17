@@ -39,7 +39,7 @@ public class ExitButton extends Button {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        Identifier id = this.isHovered() ? Identifier.fromNamespaceAndPath(MOD_ID, "dark_button_highlighted") : Identifier.fromNamespaceAndPath(MOD_ID, "dark_button");
+        Identifier id = this.isHovered() ? Identifier.fromNamespaceAndPath(MOD_ID, Theme.getTheme().toString() + "/dark_button_highlighted") : Identifier.fromNamespaceAndPath(MOD_ID, Theme.getTheme().toString() + "/dark_button");
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, this.getX(), this.getY(), this.width, this.height, screen.button.color);
         graphics.text(screen.getFont(), this.message, this.getX() + 20, this.getY() + 6, this.screen.button.color);
     }

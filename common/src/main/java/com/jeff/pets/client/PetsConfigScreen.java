@@ -22,9 +22,8 @@ import com.mojang.blaze3d.platform.Window;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.network.chat.Component;
@@ -39,6 +38,7 @@ import java.util.Arrays;
 import java.util.Objects;
 
 import static com.jeff.pets.client.Central.CONFIG;
+import static net.minecraft.client.gui.screens.inventory.InventoryScreen.extractEntityInInventoryFollowsMouse;
 
 public class PetsConfigScreen extends Screen {
 
@@ -64,44 +64,13 @@ public class PetsConfigScreen extends Screen {
         this.searchBox = new SearchBox(this.getFont(), Component.empty());
     }
 
-    public static void extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float mouseX, float mouseY, LivingEntity entity) {
-        float centerX = (float) (x0 + x1) / 2.0F;
-        float centerY = (float) (y0 + y1) / 2.0F;
-        float xAngle = (float) Math.atan((double) ((centerX - mouseX) / 40.0F));
-        float yAngle = (float) Math.atan((double) ((centerY - mouseY) / 40.0F));
-        renderEntityInInventoryFollowsAngle(graphics, x0, y0, x1, y1, size, offsetY, xAngle, yAngle, entity);
-    }
-
-    public static void renderEntityInInventoryFollowsAngle(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float xAngle, float yAngle, LivingEntity entity) {
-        Quaternionf rotation = (new Quaternionf()).rotateZ((float) Math.PI);
-        Quaternionf xRotation = (new Quaternionf()).rotateX(yAngle * 20.0F * ((float) Math.PI / 180F));
-        rotation.mul(xRotation);
-        EntityRenderState renderState = EntityPortraitWidget.extractRenderState(entity);
-        if (renderState instanceof LivingEntityRenderState livingRenderState) {
-            livingRenderState.bodyRot = 180.0F + xAngle * 20.0F;
-            livingRenderState.yRot = xAngle * 20.0F;
-            if (livingRenderState.pose != Pose.FALL_FLYING) {
-                livingRenderState.xRot = -yAngle * 20.0F;
-            } else {
-                livingRenderState.xRot = 0.0F;
-            }
-
-            livingRenderState.boundingBoxWidth /= livingRenderState.scale;
-            livingRenderState.boundingBoxHeight /= livingRenderState.scale;
-            livingRenderState.scale = 1.0F;
-        }
-
-        Vector3f translation = new Vector3f(0.0F, renderState.boundingBoxHeight / 2.0F + offsetY, 0.0F);
-        graphics.entity(renderState, (float) size, translation, rotation, xRotation, x0, y0, x1, y1);
-    }
-
     public static void renderBackground(GuiGraphicsExtractor extractor, int color) {
         Window window = Minecraft.getInstance().getWindow();
-        extractor.blit(GuiPipeline.TEXTURED, Utils.withModNamespace("textures/gui/background_" + Theme.getTheme().toString() + ".png"), 0, 0, 0, 0, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 864, 360, 864, 360, color);
+        extractor.blit(RenderPipelines.GUI_TEXTURED, Utils.withModNamespace("textures/gui/background_" + Theme.getTheme().toString() + ".png"), 0, 0, 0, 0, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 864, 360, 864, 360, color);
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         float duration = (float) 4 / 20;
         float delta = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaTicks();
         if (!this.closing) {
@@ -119,7 +88,7 @@ public class PetsConfigScreen extends Screen {
         if (this.button != null) {
             this.button.color = color;
         }
-        super.extractBackground(graphics);
+        super.extractBackground(graphics, mouseX, mouseY, a);
         Window window = Minecraft.getInstance().getWindow();
         int xo = this.width / 2;
         int yo = this.height / 2;

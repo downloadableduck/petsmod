@@ -13,12 +13,12 @@
 package com.jeff.pets.client.screen;
 
 import com.jeff.pets.client.PetsConfigScreen;
+import com.jeff.pets.client.Utils;
 import com.jeff.pets.client.screen.buttons.BasicButton;
 import com.jeff.pets.client.screen.buttons.ExitButton;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
