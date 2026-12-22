@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class PotatoHuskRenderer extends PetRenderer<@NotNull PotatoHusk, @NotNull ZombieRenderState, @NotNull ClientZombieModel> {
 
@@ -31,24 +32,24 @@ public class PotatoHuskRenderer extends PetRenderer<@NotNull PotatoHusk, @NotNul
         super(context, new ClientZombieModel(context.bakeLayer(ModelLayers.HUSK)), 0.75f);
     }
 
-    protected void scale(ZombieRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull ZombieRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ZombieRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ZombieRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/zombie/husk_potato.png");
     }
 
     @Override
-    public ZombieRenderState createRenderState() {
+    public @NonNull ZombieRenderState createRenderState() {
         return new ZombieRenderState();
     }
 
     @Override
-    public void extractRenderState(PotatoHusk husk, ZombieRenderState state, float f) {
+    public void extractRenderState(@NonNull PotatoHusk husk, @NonNull ZombieRenderState state, float f) {
         super.extractRenderState(husk, state, f);
         state.isPassenger = husk.isPassenger() || husk.sitting;
     }

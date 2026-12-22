@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EquineRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientHorseRenderer extends PetRenderer<@NotNull ClientHorse, @NotNull EquineRenderState, @NotNull HorseModel> {
     public static final ModelLayerLocation HORSE_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clienthorse"), "main");
@@ -40,13 +41,13 @@ public class ClientHorseRenderer extends PetRenderer<@NotNull ClientHorse, @NotN
         return LayerDefinition.create(new MeshDefinition(), 64, 64);
     }
 
-    protected void scale(EquineRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull EquineRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
-    public @NotNull Identifier getTextureLocation(EquineRenderState horseRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull EquineRenderState horseRenderState) {
         String skin = ((IPetRenderState) horseRenderState).pets$getPetSkin();
         switch (skin) {
             case "brown" -> horseTextureLocation = "textures/entity/horse/horse_brown.png";
@@ -62,7 +63,7 @@ public class ClientHorseRenderer extends PetRenderer<@NotNull ClientHorse, @NotN
         return Identifier.withDefaultNamespace(horseTextureLocation);
     }
 
-    public EquineRenderState createRenderState() {
+    public @NonNull EquineRenderState createRenderState() {
         return new EquineRenderState();
     }
 }

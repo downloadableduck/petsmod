@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.IllagerRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPillagerRenderer extends PetRenderer<@NotNull ClientPillager, @NotNull IllagerRenderState, @NotNull ClientPillagerModel> {
     public static final ModelLayerLocation PILLAGER_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientpillager"), "main");
@@ -29,12 +30,12 @@ public class ClientPillagerRenderer extends PetRenderer<@NotNull ClientPillager,
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(IllagerRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull IllagerRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/illager/pillager.png");
     }
 
     @Override
-    public IllagerRenderState createRenderState() {
+    public @NonNull IllagerRenderState createRenderState() {
         return new IllagerRenderState();
     }
 }

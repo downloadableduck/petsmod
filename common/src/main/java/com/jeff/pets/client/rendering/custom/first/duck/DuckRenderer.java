@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class DuckRenderer extends PetRenderer<@NotNull Duck, @NotNull DuckRenderState, @NotNull DuckModel> {
     public String duckTexturePath;
@@ -37,12 +38,12 @@ public class DuckRenderer extends PetRenderer<@NotNull Duck, @NotNull DuckRender
     }
 
     @Override
-    public DuckRenderState createRenderState() {
+    public @NonNull DuckRenderState createRenderState() {
         return new DuckRenderState();
     }
 
     @Override
-    public void extractRenderState(final Duck duck, final DuckRenderState state, final float partialTicks) {
+    public void extractRenderState(final @NonNull Duck duck, final @NonNull DuckRenderState state, final float partialTicks) {
         state.isServerEntity = duck.isServerEntity();
         state.duckSpecies = duck.getEntityData().get(Duck.DUCK_SKIN);
         state.flap = Mth.lerp(partialTicks, duck.oFlap, duck.flap);
@@ -52,7 +53,7 @@ public class DuckRenderer extends PetRenderer<@NotNull Duck, @NotNull DuckRender
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(final DuckRenderState state) {
+    public @NonNull Identifier getTextureLocation(final @NonNull DuckRenderState state) {
         if (!state.isServerEntity) {
             String skin = ((IPetRenderState) state).pets$getPetSkin();
             switch (skin) {

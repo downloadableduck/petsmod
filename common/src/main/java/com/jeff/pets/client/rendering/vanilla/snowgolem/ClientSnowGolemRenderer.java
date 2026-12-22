@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.entity.state.SnowGolemRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 
 public class ClientSnowGolemRenderer extends PetRenderer<@NotNull ClientSnowGolem, @NotNull SnowGolemRenderState, @NotNull SnowGolemModel> {
@@ -40,17 +41,17 @@ public class ClientSnowGolemRenderer extends PetRenderer<@NotNull ClientSnowGole
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SnowGolemRenderState snowGolemRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SnowGolemRenderState snowGolemRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/snow_golem/snow_golem.png");
     }
 
     @Override
-    public SnowGolemRenderState createRenderState() {
+    public @NonNull SnowGolemRenderState createRenderState() {
         return new SnowGolemRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientSnowGolem snowGolem, SnowGolemRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientSnowGolem snowGolem, @NonNull SnowGolemRenderState state, float f) {
         super.extractRenderState(snowGolem, state, f);
         String skin = ((IPetRenderState) state).pets$getPetSkin();
         if (skin.equals("pumpkin_on")) {

@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SnifferRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientSnifferRenderer extends PetRenderer<@NotNull ClientSniffer, @NotNull SnifferRenderState, @NotNull SnifferModel> {
     public static final ModelLayerLocation SNIFFER_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientsniffer"), "main");
@@ -39,12 +40,12 @@ public class ClientSnifferRenderer extends PetRenderer<@NotNull ClientSniffer, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SnifferRenderState snifferRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SnifferRenderState snifferRenderState) {
         return snifferTexturePath;
     }
 
     @Override
-    public SnifferRenderState createRenderState() {
+    public @NonNull SnifferRenderState createRenderState() {
         return new SnifferRenderState();
     }
 }

@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.WitherRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -43,7 +44,7 @@ public class ClientWitherRenderer extends PetRenderer<@NotNull ClientWither, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(WitherRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull WitherRenderState livingEntityRenderState) {
         String witherTexturePath;
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "normal")) {
@@ -57,12 +58,12 @@ public class ClientWitherRenderer extends PetRenderer<@NotNull ClientWither, @No
     }
 
     @Override
-    public WitherRenderState createRenderState() {
+    public @NonNull WitherRenderState createRenderState() {
         return new WitherRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientWither wither, WitherRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientWither wither, @NonNull WitherRenderState state, float f) {
         super.extractRenderState(wither, state, f);
         state.yHeadRots = new float[]{wither.getYHeadRot(), wither.getYHeadRot(), wither.getYHeadRot()};
     }

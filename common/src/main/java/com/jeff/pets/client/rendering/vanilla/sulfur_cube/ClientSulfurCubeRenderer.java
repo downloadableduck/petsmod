@@ -27,7 +27,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -43,17 +43,17 @@ public class ClientSulfurCubeRenderer extends PetRenderer<ClientSulfurCube, Sulf
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SulfurCubeRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NonNull SulfurCubeRenderState state) {
         return Identifier.withDefaultNamespace("textures/entity/sulfur_cube/sulfur_cube_outer.png");
     }
 
     @Override
-    public SulfurCubeRenderState createRenderState() {
+    public @NonNull SulfurCubeRenderState createRenderState() {
         return new SulfurCubeRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientSulfurCube cube, SulfurCubeRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientSulfurCube cube, @NonNull SulfurCubeRenderState state, float f) {
         super.extractRenderState(cube, state, f);
         state.passengerOffset = new Vec3(0, -1, 0);
         Block block = Utils.getBlockFromString(((IPetRenderState) state).pets$getPetSkin());

@@ -25,6 +25,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
+import org.jspecify.annotations.NonNull;
 
 public class ClientSalmonRenderer extends PetRenderer<@NotNull ClientSalmon, @NotNull LivingEntityRenderState, @NotNull ClientSalmonModel> {
 
@@ -35,15 +36,15 @@ public class ClientSalmonRenderer extends PetRenderer<@NotNull ClientSalmon, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState salmonRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState salmonRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/fish/salmon.png");
     }
 
-    public SalmonRenderState createRenderState() {
+    public @NonNull SalmonRenderState createRenderState() {
         return new SalmonRenderState();
     }
 
-    protected void setupRotations(LivingEntityRenderState salmonRenderState, @NotNull PoseStack poseStack, float f, float g) {
+    protected void setupRotations(@NonNull LivingEntityRenderState salmonRenderState, @NotNull PoseStack poseStack, float f, float g) {
         super.setupRotations(salmonRenderState, poseStack, f, g);
         float h = 1.0F;
         float i = 1.0F;

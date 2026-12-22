@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.IronGolemRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class LoveGolemRenderer extends PetRenderer<@NotNull LoveGolem, @NotNull IronGolemRenderState, @NotNull IronGolemModel> {
 
@@ -30,12 +31,12 @@ public class LoveGolemRenderer extends PetRenderer<@NotNull LoveGolem, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(IronGolemRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull IronGolemRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/irongolem/love_golem.png");
     }
 
     @Override
-    public IronGolemRenderState createRenderState() {
+    public @NonNull IronGolemRenderState createRenderState() {
         return new IronGolemRenderState();
     }
 }

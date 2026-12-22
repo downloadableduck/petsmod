@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientWitherSkeletonRenderer extends PetRenderer<@NotNull ClientWitherSkeleton, @NotNull SkeletonRenderState, @NotNull SkeletonModel<@NotNull SkeletonRenderState>> {
 
@@ -31,12 +32,12 @@ public class ClientWitherSkeletonRenderer extends PetRenderer<@NotNull ClientWit
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SkeletonRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SkeletonRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/skeleton/wither_skeleton.png");
     }
 
     @Override
-    public SkeletonRenderState createRenderState() {
+    public @NonNull SkeletonRenderState createRenderState() {
         return new SkeletonRenderState();
     }
 }

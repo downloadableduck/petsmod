@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.GuardianRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -31,12 +32,12 @@ public class ToxifinRenderer extends PetRenderer<@NotNull ToxifinSlab, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(GuardianRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull GuardianRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/toxifin.png");
     }
 
     @Override
-    public GuardianRenderState createRenderState() {
+    public @NonNull GuardianRenderState createRenderState() {
         return new GuardianRenderState();
     }
 }

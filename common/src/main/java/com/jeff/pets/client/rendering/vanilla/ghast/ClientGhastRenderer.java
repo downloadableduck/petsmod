@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.GhastRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientGhastRenderer extends PetRenderer<@NotNull ClientGhast, @NotNull GhastRenderState, @NotNull GhastModel> {
 
@@ -31,12 +32,12 @@ public class ClientGhastRenderer extends PetRenderer<@NotNull ClientGhast, @NotN
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(GhastRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull GhastRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/ghast/ghast.png");
     }
 
     @Override
-    public GhastRenderState createRenderState() {
+    public @NonNull GhastRenderState createRenderState() {
         return new GhastRenderState();
     }
 }

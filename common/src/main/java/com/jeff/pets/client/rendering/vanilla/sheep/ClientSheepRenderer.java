@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SheepRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientSheepRenderer extends PetRenderer<@NotNull ClientSheep, @NotNull SheepRenderState, @NotNull ClientSheepModel> {
     public static final ModelLayerLocation SHEEP_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientsheep"), "main");
@@ -38,17 +39,17 @@ public class ClientSheepRenderer extends PetRenderer<@NotNull ClientSheep, @NotN
     }
 
     @Override
-    public SheepRenderState createRenderState() {
+    public @NonNull SheepRenderState createRenderState() {
         return new SheepRenderState();
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(@NotNull SheepRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NotNull SheepRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/sheep/sheep.png");
     }
 
     @Override
-    public void extractRenderState(ClientSheep sheep, SheepRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientSheep sheep, @NonNull SheepRenderState state, float f) {
         super.extractRenderState(sheep, state, f);
         state.isSheared = false;
     }

@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.state.VillagerRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientVillagerRenderer extends PetRenderer<@NotNull ClientVillager, @NotNull VillagerRenderState, VillagerModel> {
     public static final ModelLayerLocation VILLAGER_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientvillager"), "main");
@@ -45,19 +46,19 @@ public class ClientVillagerRenderer extends PetRenderer<@NotNull ClientVillager,
     }
 
     @Override
-    protected void scale(VillagerRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull VillagerRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(VillagerRenderState villagerRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull VillagerRenderState villagerRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/villager/villager.png");
     }
 
     @Override
-    public VillagerRenderState createRenderState() {
+    public @NonNull VillagerRenderState createRenderState() {
         return new VillagerRenderState();
     }
 }

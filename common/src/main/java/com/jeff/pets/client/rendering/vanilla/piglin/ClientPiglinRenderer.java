@@ -27,6 +27,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.PiglinRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPiglinRenderer extends PetRenderer<@NotNull ClientPiglin, @NotNull PiglinRenderState, @NotNull ClientPiglinModel> {
 
@@ -43,14 +44,14 @@ public class ClientPiglinRenderer extends PetRenderer<@NotNull ClientPiglin, @No
     }
 
     @Override
-    protected void scale(PiglinRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull PiglinRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(PiglinRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull PiglinRenderState livingEntityRenderState) {
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         String piglinTexturePath;
         switch (skin) {
@@ -68,7 +69,7 @@ public class ClientPiglinRenderer extends PetRenderer<@NotNull ClientPiglin, @No
     }
 
     @Override
-    public PiglinRenderState createRenderState() {
+    public @NonNull PiglinRenderState createRenderState() {
         return new PiglinRenderState();
     }
 }

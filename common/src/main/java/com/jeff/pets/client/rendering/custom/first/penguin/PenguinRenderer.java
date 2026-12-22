@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class PenguinRenderer extends PetRenderer<@NotNull Penguin, @NotNull PenguinRenderState, @NotNull PenguinModel> {
 
@@ -28,7 +29,7 @@ public class PenguinRenderer extends PetRenderer<@NotNull Penguin, @NotNull Peng
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(PenguinRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull PenguinRenderState livingEntityRenderState) {
         return Identifier.fromNamespaceAndPath(PetsInitializer.MOD_ID, "textures/entity/penguin/penguin.png");
     }
 
@@ -40,7 +41,7 @@ public class PenguinRenderer extends PetRenderer<@NotNull Penguin, @NotNull Peng
     }
 
     @Override
-    public void extractRenderState(final Penguin penguin, final PenguinRenderState state, final float partialTicks) {
+    public void extractRenderState(final @NonNull Penguin penguin, final @NonNull PenguinRenderState state, final float partialTicks) {
         state.isServerEntity = penguin.isServerEntity();
         state.flap = Mth.lerp(partialTicks, penguin.oFlap, penguin.flap);
         state.flapSpeed = Mth.lerp(partialTicks, penguin.oFlapSpeed, penguin.flapSpeed);
@@ -49,7 +50,7 @@ public class PenguinRenderer extends PetRenderer<@NotNull Penguin, @NotNull Peng
     }
 
     @Override
-    public PenguinRenderState createRenderState() {
+    public @NonNull PenguinRenderState createRenderState() {
         return new PenguinRenderState();
     }
 }

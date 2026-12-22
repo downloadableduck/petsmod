@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.NautilusRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientNautilusRenderer extends PetRenderer<@NotNull ClientNautilus, @NotNull NautilusRenderState, @NotNull NautilusModel> {
 
@@ -32,14 +33,14 @@ public class ClientNautilusRenderer extends PetRenderer<@NotNull ClientNautilus,
         super(context, new NautilusModel(context.bakeLayer(ModelLayers.NAUTILUS)), 0.75f);
     }
 
-    protected void scale(NautilusRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull NautilusRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(NautilusRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NonNull NautilusRenderState state) {
         state.yRot = 180;
         String skin = ((IPetRenderState) state).pets$getPetSkin();
         String nautilusTexturePath = switch (skin) {
@@ -51,7 +52,7 @@ public class ClientNautilusRenderer extends PetRenderer<@NotNull ClientNautilus,
     }
 
     @Override
-    public NautilusRenderState createRenderState() {
+    public @NonNull NautilusRenderState createRenderState() {
         return new NautilusRenderState();
     }
 }

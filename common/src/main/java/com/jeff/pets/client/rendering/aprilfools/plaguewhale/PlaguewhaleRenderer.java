@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.GuardianRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class PlaguewhaleRenderer extends PetRenderer<@NotNull PlaguewhaleSlab, @NotNull GuardianRenderState, @NotNull ToxifinSlabModel> {
 
@@ -31,17 +32,17 @@ public class PlaguewhaleRenderer extends PetRenderer<@NotNull PlaguewhaleSlab, @
     }
 
     @Override
-    protected void scale(GuardianRenderState state, PoseStack poseStack) {
+    protected void scale(@NonNull GuardianRenderState state, PoseStack poseStack) {
         poseStack.scale(2.35f, 2.35f, 2.35f);
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(GuardianRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull GuardianRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/plaguewhale.png");
     }
 
     @Override
-    public GuardianRenderState createRenderState() {
+    public @NonNull GuardianRenderState createRenderState() {
         return new GuardianRenderState();
     }
 }

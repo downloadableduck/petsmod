@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.HappyGhastRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientHappyGhastRenderer extends PetRenderer<@NotNull ClientHappyGhast, @NotNull HappyGhastRenderState, @NotNull HappyGhastModel> {
 
@@ -40,19 +41,19 @@ public class ClientHappyGhastRenderer extends PetRenderer<@NotNull ClientHappyGh
     }
 
     @Override
-    protected void scale(HappyGhastRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull HappyGhastRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.2375F, 0.2375F, 0.2375F);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(HappyGhastRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull HappyGhastRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/ghast/happy_ghast.png");
     }
 
     @Override
-    public HappyGhastRenderState createRenderState() {
+    public @NonNull HappyGhastRenderState createRenderState() {
         return new HappyGhastRenderState();
     }
 }

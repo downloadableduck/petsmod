@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.BatRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientBatRenderer extends PetRenderer<@NotNull ClientBat, @NotNull BatRenderState, @NotNull BatModel> {
     public static final ModelLayerLocation BAT_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("textures/entity/bat.png"), "main");
@@ -30,17 +31,17 @@ public class ClientBatRenderer extends PetRenderer<@NotNull ClientBat, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(BatRenderState batRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull BatRenderState batRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/bat/bat.png");
     }
 
     @Override
-    public BatRenderState createRenderState() {
+    public @NonNull BatRenderState createRenderState() {
         return new BatRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientBat bat, BatRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientBat bat, @NonNull BatRenderState state, float f) {
         super.extractRenderState(bat, state, f);
         state.flyAnimationState.start(0);
     }

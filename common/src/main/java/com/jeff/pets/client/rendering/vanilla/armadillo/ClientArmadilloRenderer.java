@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ArmadilloRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientArmadilloRenderer extends PetRenderer<@NotNull ClientArmadillo, @NotNull ArmadilloRenderState, @NotNull AdultArmadilloModel> {
 
@@ -31,19 +32,19 @@ public class ClientArmadilloRenderer extends PetRenderer<@NotNull ClientArmadill
         super(context, new AdultArmadilloModel(context.bakeLayer(ModelLayers.ARMADILLO)), 0.4F);
     }
 
-    protected void scale(ArmadilloRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull ArmadilloRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.6f, 0.6f, 0.6f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ArmadilloRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ArmadilloRenderState livingEntityRenderState) {
         return ARMADILLO_LOCATION.model();
     }
 
     @Override
-    public ArmadilloRenderState createRenderState() {
+    public @NonNull ArmadilloRenderState createRenderState() {
         return new ArmadilloRenderState();
     }
 }

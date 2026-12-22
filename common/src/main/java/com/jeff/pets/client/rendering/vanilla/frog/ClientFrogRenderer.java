@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.FrogRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientFrogRenderer extends PetRenderer<@NotNull ClientFrog, @NotNull FrogRenderState, @NotNull FrogModel> {
 
@@ -32,7 +33,7 @@ public class ClientFrogRenderer extends PetRenderer<@NotNull ClientFrog, @NotNul
         super(context, new FrogModel(context.bakeLayer(ModelLayers.FROG)), 0.3F);
     }
 
-    public @NotNull Identifier getTextureLocation(FrogRenderState frogRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull FrogRenderState frogRenderState) {
         String skin = ((IPetRenderState) frogRenderState).pets$getPetSkin();
         switch (skin) {
             case "warm" -> frogTexturePath = "textures/entity/frog/frog_warm.png";
@@ -42,11 +43,11 @@ public class ClientFrogRenderer extends PetRenderer<@NotNull ClientFrog, @NotNul
         return Identifier.withDefaultNamespace(frogTexturePath);
     }
 
-    public FrogRenderState createRenderState() {
+    public @NonNull FrogRenderState createRenderState() {
         return new FrogRenderState();
     }
 
-    public void extractRenderState(ClientFrog frog, FrogRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientFrog frog, @NonNull FrogRenderState state, float f) {
         super.extractRenderState(frog, state, f);
         state.isSwimming = frog.isInWater();
     }

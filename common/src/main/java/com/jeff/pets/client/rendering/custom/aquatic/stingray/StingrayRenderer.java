@@ -18,6 +18,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -30,7 +31,7 @@ public class StingrayRenderer extends PetRenderer<Stingray, StingrayRenderState,
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(@NotNull StingrayRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NotNull StingrayRenderState state) {
         return Identifier.fromNamespaceAndPath(MOD_ID, "textures/entity/stingray/stingray.png");
     }
 
@@ -40,7 +41,7 @@ public class StingrayRenderer extends PetRenderer<Stingray, StingrayRenderState,
     }
 
     @Override
-    public void extractRenderState(Stingray stingray, StingrayRenderState state, float f) {
+    public void extractRenderState(@NonNull Stingray stingray, @NonNull StingrayRenderState state, float f) {
         super.extractRenderState(stingray, state, f);
         state.flapTime = stingray.flap + state.ageInTicks;
     }

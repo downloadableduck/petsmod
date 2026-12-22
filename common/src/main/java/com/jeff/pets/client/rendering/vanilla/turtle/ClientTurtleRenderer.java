@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.TurtleRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientTurtleRenderer extends PetRenderer<@NotNull ClientTurtle, @NotNull TurtleRenderState, @NotNull AdultTurtleModel> {
     public static final ModelLayerLocation TURTLE_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientturtle"), "main");
@@ -30,12 +31,12 @@ public class ClientTurtleRenderer extends PetRenderer<@NotNull ClientTurtle, @No
     }
 
     @Override
-    public TurtleRenderState createRenderState() {
+    public @NonNull TurtleRenderState createRenderState() {
         return new TurtleRenderState();
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(TurtleRenderState turtleRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull TurtleRenderState turtleRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/turtle/turtle.png");
     }
 }

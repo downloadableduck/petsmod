@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.DolphinRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientDolphinRenderer extends PetRenderer<@NotNull ClientDolphin, @NotNull DolphinRenderState, @NotNull DolphinModel> {
     public static final ModelLayerLocation DOLPHIN_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientdolphin"), "main");
@@ -31,19 +32,19 @@ public class ClientDolphinRenderer extends PetRenderer<@NotNull ClientDolphin, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(DolphinRenderState dolphinRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull DolphinRenderState dolphinRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/dolphin/dolphin.png");
     }
 
     @Override
-    protected void scale(DolphinRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull DolphinRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public DolphinRenderState createRenderState() {
+    public @NonNull DolphinRenderState createRenderState() {
         return new DolphinRenderState();
     }
 }

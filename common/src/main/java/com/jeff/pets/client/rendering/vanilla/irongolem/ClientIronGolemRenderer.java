@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.IronGolemRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientIronGolemRenderer extends PetRenderer<@NotNull ClientIronGolem, @NotNull IronGolemRenderState, @NotNull IronGolemModel> {
 
@@ -31,12 +32,12 @@ public class ClientIronGolemRenderer extends PetRenderer<@NotNull ClientIronGole
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(IronGolemRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull IronGolemRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/iron_golem/iron_golem.png");
     }
 
     @Override
-    public IronGolemRenderState createRenderState() {
+    public @NonNull IronGolemRenderState createRenderState() {
         return new IronGolemRenderState();
     }
 }

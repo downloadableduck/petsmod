@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.RavagerRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientRavagerRenderer extends PetRenderer<@NotNull ClientRavager, @NotNull RavagerRenderState, @NotNull RavagerModel> {
 
@@ -31,12 +32,12 @@ public class ClientRavagerRenderer extends PetRenderer<@NotNull ClientRavager, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(RavagerRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull RavagerRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/illager/ravager.png");
     }
 
     @Override
-    public RavagerRenderState createRenderState() {
+    public @NonNull RavagerRenderState createRenderState() {
         return new RavagerRenderState();
     }
 }

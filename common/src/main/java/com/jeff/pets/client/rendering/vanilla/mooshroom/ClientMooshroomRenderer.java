@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.layers.MushroomCowMushroomLayer;
 import net.minecraft.client.renderer.entity.state.MushroomCowRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -39,14 +40,14 @@ public class ClientMooshroomRenderer extends PetRenderer<@NotNull ClientMooshroo
     }
 
     @Override
-    protected void scale(MushroomCowRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull MushroomCowRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(MushroomCowRenderState cowRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull MushroomCowRenderState cowRenderState) {
         String skin = ((IPetRenderState) cowRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "red")) {
             mooshroomTexturePath = "textures/entity/cow/mooshroom_red.png";
@@ -59,7 +60,7 @@ public class ClientMooshroomRenderer extends PetRenderer<@NotNull ClientMooshroo
     }
 
     @Override
-    public MushroomCowRenderState createRenderState() {
+    public @NonNull MushroomCowRenderState createRenderState() {
         return new MushroomCowRenderState();
     }
 }

@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.PufferfishRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPufferFishRenderer extends PetRenderer<@NotNull ClientPufferFish, @NotNull PufferfishRenderState, @NotNull PufferfishBigModel> {
 
@@ -31,12 +32,12 @@ public class ClientPufferFishRenderer extends PetRenderer<@NotNull ClientPufferF
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(PufferfishRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull PufferfishRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/fish/pufferfish.png");
     }
 
     @Override
-    public PufferfishRenderState createRenderState() {
+    public @NonNull PufferfishRenderState createRenderState() {
         return new PufferfishRenderState();
     }
 }

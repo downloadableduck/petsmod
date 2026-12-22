@@ -19,6 +19,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -34,7 +35,7 @@ public class DumboOctopusRenderer extends PetRenderer<DumboOctopus, DumboOctopus
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(@NotNull DumboOctopusRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NotNull DumboOctopusRenderState state) {
         String path;
         String yellow = "textures/entity/dumbo_octopus/yellow.png";
         String red = "textures/entity/dumbo_octopus/red.png";
@@ -71,7 +72,7 @@ public class DumboOctopusRenderer extends PetRenderer<DumboOctopus, DumboOctopus
     }
 
     @Override
-    public void extractRenderState(DumboOctopus octopus, DumboOctopusRenderState state, float f) {
+    public void extractRenderState(@NonNull DumboOctopus octopus, @NonNull DumboOctopusRenderState state, float f) {
         super.extractRenderState(octopus, state, f);
         state.isServerEntity = octopus.isServerEntity();
         state.dumboOctopusSkin = octopus.getEntityData().get(DumboOctopus.OCTOPUS_SKIN);

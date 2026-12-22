@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.PandaRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPandaRenderer extends PetRenderer<@NotNull ClientPanda, @NotNull PandaRenderState, @NotNull PandaModel> {
     public static final ModelLayerLocation PANDA_LOCAITON = new ModelLayerLocation(Identifier.withDefaultNamespace("clientpanda"), "main");
@@ -32,14 +33,14 @@ public class ClientPandaRenderer extends PetRenderer<@NotNull ClientPanda, @NotN
     }
 
     @Override
-    protected void scale(PandaRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull PandaRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(PandaRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull PandaRenderState livingEntityRenderState) {
         String pandaTexturePath;
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         switch (skin) {
@@ -55,7 +56,7 @@ public class ClientPandaRenderer extends PetRenderer<@NotNull ClientPanda, @NotN
     }
 
     @Override
-    public PandaRenderState createRenderState() {
+    public @NonNull PandaRenderState createRenderState() {
         return new PandaRenderState();
     }
 }

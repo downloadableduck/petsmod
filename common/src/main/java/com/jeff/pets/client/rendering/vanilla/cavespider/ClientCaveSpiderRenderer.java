@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientCaveSpiderRenderer extends PetRenderer<@NotNull ClientCaveSpider, @NotNull LivingEntityRenderState, @NotNull ClientCaveSpiderModel> {
     public static final ModelLayerLocation CAVE_SPIDER_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientcavespider"), "main");
@@ -29,12 +30,12 @@ public class ClientCaveSpiderRenderer extends PetRenderer<@NotNull ClientCaveSpi
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/spider/cave_spider.png");
     }
 }

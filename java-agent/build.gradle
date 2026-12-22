@@ -20,13 +20,6 @@ plugins {
     id 'com.gradleup.shadow' version '9.6.1'
 }
 
-version = project.mod_version
-group = project.maven_group
-
-base {
-    archivesName = project.archives_base_name + "-" + project.mod_version + "-" + project.minecraft_version + "-java-agent"
-}
-
 repositories {
     mavenCentral()
     maven { url "https://maven.shedaniel.me/" }
@@ -63,6 +56,7 @@ minecraft {
     else
         version("26.3")
 }
+
 processResources {
     inputs.property "version", project.version
 
@@ -72,35 +66,6 @@ processResources {
     filesMatching("com.jeff.pets.client.autoupdate.AutoUpdater") {
         expand "version": inputs.properties.version + "+" + project.build
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
-    options.encoding = 'UTF-8'
-}
-
-java {
-    withSourcesJar()
-    withJavadocJar()
-
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-}
-
-jar {
-    inputs.property "archivesName", project.base.archivesName
-    from sourceSets.main.allSource
-
-    from("LICENSE") {
-        rename { "${it}_${inputs.properties.archivesName}" }
-    }
-    tasks.withType(AbstractCopyTask).configureEach {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs << "-Xmaxerrs" << "5000"
 }
 
 shadowJar {
@@ -181,8 +146,4 @@ tasks.register('mods', Copy) {
             }
         }
     }
-}
-
-tasks.withType(Jar).configureEach {
-    archiveVersion = ''
 }

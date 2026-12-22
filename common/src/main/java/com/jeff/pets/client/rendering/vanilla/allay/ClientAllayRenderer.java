@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.state.AllayRenderState;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientAllayRenderer extends PetRenderer<@NotNull ClientAllay, @NotNull AllayRenderState, @NotNull AllayModel> {
     public static final ModelLayerLocation ALLAY_TEXTURE = new ModelLayerLocation(Identifier.withDefaultNamespace("textures/entity/allay/allay.png"), "main");
@@ -32,15 +33,15 @@ public class ClientAllayRenderer extends PetRenderer<@NotNull ClientAllay, @NotN
         this.addLayer(new ItemInHandLayer<>(this));
     }
 
-    public @NotNull Identifier getTextureLocation(AllayRenderState allayRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull AllayRenderState allayRenderState) {
         return ALLAY_TEXTURE.model();
     }
 
-    public AllayRenderState createRenderState() {
+    public @NonNull AllayRenderState createRenderState() {
         return new AllayRenderState();
     }
 
-    public void extractRenderState(ClientAllay allay, AllayRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientAllay allay, @NonNull AllayRenderState state, float f) {
         super.extractRenderState(allay, state, f);
         ArmedEntityRenderState.extractArmedEntityRenderState(allay, state, this.itemModelResolver, f);
     }

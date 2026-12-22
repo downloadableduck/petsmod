@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class DiamondChickenRenderer extends PetRenderer<@NotNull DiamondChicken, @NotNull ChickenRenderState, @NotNull ClientChickenModel> {
 
@@ -38,12 +39,12 @@ public class DiamondChickenRenderer extends PetRenderer<@NotNull DiamondChicken,
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ChickenRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ChickenRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/diamond_chicken.png");
     }
 
     @Override
-    public ChickenRenderState createRenderState() {
+    public @NonNull ChickenRenderState createRenderState() {
         return new ChickenRenderState();
     }
 }

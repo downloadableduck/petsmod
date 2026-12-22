@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.layers.SlimeOuterLayer;
 import net.minecraft.client.renderer.entity.state.SlimeRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientSlimeRenderer extends PetRenderer<@NotNull ClientSlime, @NotNull SlimeRenderState, @NotNull SlimeModel> {
 
@@ -36,7 +37,7 @@ public class ClientSlimeRenderer extends PetRenderer<@NotNull ClientSlime, @NotN
     }
 
     @Override
-    protected void scale(SlimeRenderState slimeRenderState, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull SlimeRenderState slimeRenderState, @NotNull PoseStack poseStack) {
         String skin = ((IPetRenderState) slimeRenderState).pets$getPetSkin();
         int slimeScale = switch (skin) {
             case "medium" -> 2;
@@ -49,12 +50,12 @@ public class ClientSlimeRenderer extends PetRenderer<@NotNull ClientSlime, @NotN
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SlimeRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SlimeRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/slime/slime.png");
     }
 
     @Override
-    public SlimeRenderState createRenderState() {
+    public @NonNull SlimeRenderState createRenderState() {
         return new SlimeRenderState();
     }
 }

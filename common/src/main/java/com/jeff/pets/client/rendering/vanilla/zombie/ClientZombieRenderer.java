@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientZombieRenderer extends PetRenderer<@NotNull ClientZombie, @NotNull ZombieRenderState, @NotNull ClientZombieModel> {
 
@@ -46,17 +47,17 @@ public class ClientZombieRenderer extends PetRenderer<@NotNull ClientZombie, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ZombieRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ZombieRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/zombie/zombie.png");
     }
 
     @Override
-    public ZombieRenderState createRenderState() {
+    public @NonNull ZombieRenderState createRenderState() {
         return new ZombieRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientZombie zombie, ZombieRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientZombie zombie, @NonNull ZombieRenderState state, float f) {
         super.extractRenderState(zombie, state, f);
         state.isPassenger = zombie.isPassenger() || zombie.sitting;
     }

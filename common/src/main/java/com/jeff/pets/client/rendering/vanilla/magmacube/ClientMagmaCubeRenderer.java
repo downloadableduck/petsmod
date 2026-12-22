@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SlimeRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientMagmaCubeRenderer extends PetRenderer<@NotNull ClientMagmaCube, @NotNull SlimeRenderState, @NotNull MagmaCubeModel> {
 
@@ -33,7 +34,7 @@ public class ClientMagmaCubeRenderer extends PetRenderer<@NotNull ClientMagmaCub
     }
 
     @Override
-    protected void scale(SlimeRenderState slimeRenderState, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull SlimeRenderState slimeRenderState, @NotNull PoseStack poseStack) {
         String skin = ((IPetRenderState) slimeRenderState).pets$getPetSkin();
         int magmaCubeScale = switch (skin) {
             case "medium" -> 2;
@@ -46,12 +47,12 @@ public class ClientMagmaCubeRenderer extends PetRenderer<@NotNull ClientMagmaCub
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SlimeRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SlimeRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/slime/magmacube.png");
     }
 
     @Override
-    public SlimeRenderState createRenderState() {
+    public @NonNull SlimeRenderState createRenderState() {
         return new SlimeRenderState();
     }
 }

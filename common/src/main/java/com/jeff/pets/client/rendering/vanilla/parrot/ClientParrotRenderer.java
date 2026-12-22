@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.state.ParrotRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientParrotRenderer extends PetRenderer<@NotNull ClientParrot, @NotNull ParrotRenderState, @NotNull ParrotModel> {
     public static final ModelLayerLocation PARROT_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientparrot"), "main");
@@ -33,7 +34,7 @@ public class ClientParrotRenderer extends PetRenderer<@NotNull ClientParrot, @No
         super(context, new ParrotModel(context.bakeLayer(ModelLayers.PARROT)), 0.3F);
     }
 
-    public @NotNull Identifier getTextureLocation(ParrotRenderState parrotRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ParrotRenderState parrotRenderState) {
         String skin = ((IPetRenderState) parrotRenderState).pets$getPetSkin();
         switch (skin) {
             case "red" -> parrotTexturePath = "textures/entity/parrot/parrot_red_blue.png";
@@ -46,12 +47,12 @@ public class ClientParrotRenderer extends PetRenderer<@NotNull ClientParrot, @No
 
     }
 
-    public ParrotRenderState createRenderState() {
+    public @NonNull ParrotRenderState createRenderState() {
         return new ParrotRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientParrot parrot, ParrotRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientParrot parrot, @NonNull ParrotRenderState state, float f) {
         super.extractRenderState(parrot, state, f);
         float flap = Mth.lerp(f, parrot.oFlap, parrot.flap);
         float flapSpeed = Mth.lerp(f, parrot.oFlapSpeed, parrot.flapSpeed);

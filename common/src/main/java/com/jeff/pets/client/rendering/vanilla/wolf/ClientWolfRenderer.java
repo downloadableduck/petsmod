@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientWolfRenderer extends PetRenderer<@NotNull ClientWolf, @NotNull WolfRenderState, @NotNull ClientWolfModel> {
 
@@ -47,7 +48,7 @@ public class ClientWolfRenderer extends PetRenderer<@NotNull ClientWolf, @NotNul
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(WolfRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull WolfRenderState livingEntityRenderState) {
         String wolfTexturePath;
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
 
@@ -67,12 +68,12 @@ public class ClientWolfRenderer extends PetRenderer<@NotNull ClientWolf, @NotNul
     }
 
     @Override
-    public WolfRenderState createRenderState() {
+    public @NonNull WolfRenderState createRenderState() {
         return new WolfRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientWolf wolf, WolfRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientWolf wolf, @NonNull WolfRenderState state, float f) {
         super.extractRenderState(wolf, state, f);
         state.isSitting = wolf.isPassenger();
     }

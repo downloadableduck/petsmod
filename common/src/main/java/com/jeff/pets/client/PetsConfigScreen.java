@@ -67,8 +67,8 @@ public class PetsConfigScreen extends Screen {
     public static void extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int size, float offsetY, float mouseX, float mouseY, LivingEntity entity) {
         float centerX = (float) (x0 + x1) / 2.0F;
         float centerY = (float) (y0 + y1) / 2.0F;
-        float xAngle = (float) Math.atan((double) ((centerX - mouseX) / 40.0F));
-        float yAngle = (float) Math.atan((double) ((centerY - mouseY) / 40.0F));
+        float xAngle = (float) Math.atan((centerX - mouseX) / 40.0F);
+        float yAngle = (float) Math.atan((centerY - mouseY) / 40.0F);
         renderEntityInInventoryFollowsAngle(graphics, x0, y0, x1, y1, size, offsetY, xAngle, yAngle, entity);
     }
 
@@ -270,5 +270,10 @@ public class PetsConfigScreen extends Screen {
         this.getPetsMenu().onScroll(scrollY < 0);
         this.getDropDownMenu().onScroll(scrollY < 0);
         return bl;
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 }

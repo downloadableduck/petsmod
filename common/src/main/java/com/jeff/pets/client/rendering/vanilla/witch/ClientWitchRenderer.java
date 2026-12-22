@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.WitchRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientWitchRenderer extends PetRenderer<@NotNull ClientWitch, @NotNull WitchRenderState, @NotNull WitchModel> {
 
@@ -31,12 +32,12 @@ public class ClientWitchRenderer extends PetRenderer<@NotNull ClientWitch, @NotN
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(WitchRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull WitchRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/witch/witch.png");
     }
 
     @Override
-    public WitchRenderState createRenderState() {
+    public @NonNull WitchRenderState createRenderState() {
         return new WitchRenderState();
     }
 }

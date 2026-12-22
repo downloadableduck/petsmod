@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ShulkerRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientShulkerRenderer extends PetRenderer<@NotNull ClientShulker, @NotNull ShulkerRenderState, @NotNull ShulkerModel> {
 
@@ -32,7 +33,7 @@ public class ClientShulkerRenderer extends PetRenderer<@NotNull ClientShulker, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ShulkerRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NonNull ShulkerRenderState state) {
         String shulkerFile;
         String folderPath = "textures/entity/shulker/";
         String skin = ((IPetRenderState) state).pets$getPetSkin();
@@ -56,12 +57,12 @@ public class ClientShulkerRenderer extends PetRenderer<@NotNull ClientShulker, @
     }
 
     @Override
-    public ShulkerRenderState createRenderState() {
+    public @NonNull ShulkerRenderState createRenderState() {
         return new ShulkerRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientShulker shulker, ShulkerRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientShulker shulker, @NonNull ShulkerRenderState state, float f) {
         super.extractRenderState(shulker, state, f);
         state.yBodyRot = 180;
         state.peekAmount = 1;

@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.GoatRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientGoatRenderer extends PetRenderer<@NotNull ClientGoat, @NotNull GoatRenderState, @NotNull ClientGoatModel> {
 
@@ -38,12 +39,12 @@ public class ClientGoatRenderer extends PetRenderer<@NotNull ClientGoat, @NotNul
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(GoatRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull GoatRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/goat/goat.png");
     }
 
     @Override
-    public GoatRenderState createRenderState() {
+    public @NonNull GoatRenderState createRenderState() {
         return new GoatRenderState();
     }
 }

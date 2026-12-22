@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientTadpoleRenderer extends PetRenderer<@NotNull ClientTadpole, @NotNull LivingEntityRenderState, @NotNull TadpoleModel> {
     public static final ModelLayerLocation TADPOLE_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clienttadpole"), "main");
@@ -30,12 +31,12 @@ public class ClientTadpoleRenderer extends PetRenderer<@NotNull ClientTadpole, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/tadpole/tadpole.png");
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 }

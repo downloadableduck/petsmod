@@ -20,6 +20,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -32,12 +33,12 @@ public class ClientFrostbiteRenderer extends PetRenderer<ClientFrostbite, Zombie
     }
 
     @Override
-    public Identifier getTextureLocation(ZombieRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NonNull ZombieRenderState state) {
         return Identifier.withDefaultNamespace("textures/entity/zombie/frostbite.png");
     }
 
     @Override
-    public ZombieRenderState createRenderState() {
+    public @NonNull ZombieRenderState createRenderState() {
         return new ZombieRenderState();
     }
 }

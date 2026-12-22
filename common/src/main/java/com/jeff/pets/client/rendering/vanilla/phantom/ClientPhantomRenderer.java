@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.layers.PhantomEyesLayer;
 import net.minecraft.client.renderer.entity.state.PhantomRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPhantomRenderer extends PetRenderer<@NotNull ClientPhantom, @NotNull PhantomRenderState, @NotNull PhantomModel> {
 
@@ -33,17 +34,17 @@ public class ClientPhantomRenderer extends PetRenderer<@NotNull ClientPhantom, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(PhantomRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull PhantomRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/phantom/phantom.png");
     }
 
     @Override
-    public PhantomRenderState createRenderState() {
+    public @NonNull PhantomRenderState createRenderState() {
         return new PhantomRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientPhantom phantom, PhantomRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientPhantom phantom, @NonNull PhantomRenderState state, float f) {
         super.extractRenderState(phantom, state, f);
         state.flapTime = phantom.getId() * 3 + state.ageInTicks;
     }

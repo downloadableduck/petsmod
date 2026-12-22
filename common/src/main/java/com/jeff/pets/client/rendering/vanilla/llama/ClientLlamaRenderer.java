@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LlamaRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientLlamaRenderer extends PetRenderer<@NotNull ClientLlama, @NotNull LlamaRenderState, @NotNull ClientLlamaModel> {
 
@@ -42,14 +43,14 @@ public class ClientLlamaRenderer extends PetRenderer<@NotNull ClientLlama, @NotN
     }
 
     @Override
-    protected void scale(LlamaRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull LlamaRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LlamaRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LlamaRenderState livingEntityRenderState) {
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         switch (skin) {
             case "creamy" -> llamaTexturePath = "textures/entity/llama/llama_creamy.png";
@@ -61,7 +62,7 @@ public class ClientLlamaRenderer extends PetRenderer<@NotNull ClientLlama, @NotN
     }
 
     @Override
-    public LlamaRenderState createRenderState() {
+    public @NonNull LlamaRenderState createRenderState() {
         return new LlamaRenderState();
     }
 }
