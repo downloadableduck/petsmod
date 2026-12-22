@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Alright I give up. I'll try and add the glass helmet on the moon cow back if and when Minecraft
@@ -38,17 +39,17 @@ public class MoonCowRenderer extends PetRenderer<@NotNull MoonCow, @NotNull Moon
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(MoonCowRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull MoonCowRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/cow/moon_cow.png");
     }
 
     @Override
-    public MoonCowRenderState createRenderState() {
+    public @NonNull MoonCowRenderState createRenderState() {
         return new MoonCowRenderState();
     }
 
     @Override
-    public void extractRenderState(MoonCow cow, MoonCowRenderState state, float f) {
+    public void extractRenderState(@NonNull MoonCow cow, @NonNull MoonCowRenderState state, float f) {
         super.extractRenderState(cow, state, f);
         //state.blockOnHead.submit(poseStack, Minecraft.getInstance().gameRenderer.getSubmitNodeStorage(), state.lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0), state.outlineColor);
         this.resolver.update(state.blockOnHead, Blocks.GLASS.defaultBlockState(), BlockDisplayContext.create());

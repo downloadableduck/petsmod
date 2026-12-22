@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -35,12 +36,12 @@ public class ClientChickenRenderer extends PetRenderer<@NotNull ClientChicken, @
     }
 
     @Override
-    public ChickenRenderState createRenderState() {
+    public @NonNull ChickenRenderState createRenderState() {
         return new ChickenRenderState();
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ChickenRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ChickenRenderState livingEntityRenderState) {
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "temperate")) {
             chickenTexturePath = "textures/entity/chicken/chicken_temperate.png";
@@ -53,7 +54,7 @@ public class ClientChickenRenderer extends PetRenderer<@NotNull ClientChicken, @
     }
 
     @Override
-    protected void scale(ChickenRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull ChickenRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }

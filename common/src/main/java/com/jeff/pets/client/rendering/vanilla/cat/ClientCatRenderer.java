@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.CatRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientCatRenderer extends PetRenderer<@NotNull ClientCat, @NotNull CatRenderState, @NotNull ClientCatModel> {
     public static final ModelLayerLocation CAT_LOCATION = new ModelLayerLocation(
@@ -42,14 +43,14 @@ public class ClientCatRenderer extends PetRenderer<@NotNull ClientCat, @NotNull 
     }
 
     @Override
-    protected void scale(CatRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull CatRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(CatRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull CatRenderState livingEntityRenderState) {
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         return switch (skin) {
             case "black" -> Identifier.withDefaultNamespace("textures/entity/cat/cat_all_black.png");
@@ -69,12 +70,12 @@ public class ClientCatRenderer extends PetRenderer<@NotNull ClientCat, @NotNull 
     }
 
     @Override
-    public CatRenderState createRenderState() {
+    public @NonNull CatRenderState createRenderState() {
         return new CatRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientCat cat, CatRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientCat cat, @NonNull CatRenderState state, float f) {
         super.extractRenderState(cat, state, f);
         state.isSitting = cat.isPassenger();
     }

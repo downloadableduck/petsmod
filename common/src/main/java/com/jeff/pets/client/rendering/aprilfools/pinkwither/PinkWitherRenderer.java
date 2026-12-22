@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.WitherRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class PinkWitherRenderer extends PetRenderer<@NotNull PinkWither, @NotNull WitherRenderState, @NotNull WitherBossModel> {
 
@@ -31,17 +32,17 @@ public class PinkWitherRenderer extends PetRenderer<@NotNull PinkWither, @NotNul
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(WitherRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull WitherRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/wither/wither_pink.png");
     }
 
     @Override
-    public WitherRenderState createRenderState() {
+    public @NonNull WitherRenderState createRenderState() {
         return new WitherRenderState();
     }
 
     @Override
-    public void extractRenderState(PinkWither wither, WitherRenderState state, float f) {
+    public void extractRenderState(@NonNull PinkWither wither, @NonNull WitherRenderState state, float f) {
         super.extractRenderState(wither, state, f);
         state.yHeadRots = new float[]{wither.getYHeadRot(), wither.getYHeadRot(), wither.getYHeadRot()};
     }

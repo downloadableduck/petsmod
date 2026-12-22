@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientSpiderRenderer extends PetRenderer<@NotNull ClientSpider, @NotNull LivingEntityRenderState, @NotNull SpiderModel> {
 
@@ -31,12 +32,12 @@ public class ClientSpiderRenderer extends PetRenderer<@NotNull ClientSpider, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/spider/spider.png");
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 }

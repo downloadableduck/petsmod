@@ -20,6 +20,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 
 public class ClientEnderDragonRenderer extends PetRenderer<@NotNull ClientEnderDragon, @NotNull ClientEnderDragonRenderState, @NotNull ClientEnderDragonModel> {
@@ -38,17 +39,17 @@ public class ClientEnderDragonRenderer extends PetRenderer<@NotNull ClientEnderD
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ClientEnderDragonRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ClientEnderDragonRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/enderdragon/dragon.png");
     }
 
     @Override
-    public ClientEnderDragonRenderState createRenderState() {
+    public @NonNull ClientEnderDragonRenderState createRenderState() {
         return new ClientEnderDragonRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientEnderDragon dragon, ClientEnderDragonRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientEnderDragon dragon, @NonNull ClientEnderDragonRenderState state, float f) {
         super.extractRenderState(dragon, state, f);
         state.flapTime = dragon.getId() + state.ageInTicks / 8;
     }

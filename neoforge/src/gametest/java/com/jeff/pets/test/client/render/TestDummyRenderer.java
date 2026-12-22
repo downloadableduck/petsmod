@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.test.PetsModTestInit.MOD_ID;
 
@@ -30,7 +31,7 @@ public class TestDummyRenderer extends PetRenderer<TestDummy, ZombieRenderState,
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(@NotNull ZombieRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NotNull ZombieRenderState state) {
         if (PetsModTestModule.testDummySkin.equals("red")) {
             return Identifier.fromNamespaceAndPath(MOD_ID, "test-dummy-red");
         }

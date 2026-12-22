@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientCodRenderer extends PetRenderer<@NotNull ClientCod, @NotNull LivingEntityRenderState, @NotNull CodModel> {
     public static final ModelLayerLocation COD_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientcod"), "main");
@@ -30,12 +31,12 @@ public class ClientCodRenderer extends PetRenderer<@NotNull ClientCod, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/fish/cod.png");
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 }

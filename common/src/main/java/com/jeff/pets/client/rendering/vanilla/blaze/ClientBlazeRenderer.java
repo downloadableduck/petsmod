@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientBlazeRenderer extends PetRenderer<@NotNull ClientBlaze, @NotNull LivingEntityRenderState, @NotNull BlazeModel> {
     public static final ModelLayerLocation BLAZE_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientblaze"), "main");
@@ -30,12 +31,12 @@ public class ClientBlazeRenderer extends PetRenderer<@NotNull ClientBlaze, @NotN
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/blaze/blaze.png");
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 }

@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ZombieVillagerRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientZombieVillagerRenderer extends PetRenderer<@NotNull ClientZombieVillager, @NotNull ZombieVillagerRenderState, @NotNull ZombieVillagerModel<@NotNull ZombieVillagerRenderState>> {
 
@@ -40,17 +41,17 @@ public class ClientZombieVillagerRenderer extends PetRenderer<@NotNull ClientZom
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ZombieVillagerRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ZombieVillagerRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/zombie_villager/zombie_villager.png");
     }
 
     @Override
-    public ZombieVillagerRenderState createRenderState() {
+    public @NonNull ZombieVillagerRenderState createRenderState() {
         return new ZombieVillagerRenderState();
     }
 
     @Override
-    public void setupRotations(ZombieVillagerRenderState state, @NotNull PoseStack poseStack, float f, float g) {
+    public void setupRotations(@NonNull ZombieVillagerRenderState state, @NotNull PoseStack poseStack, float f, float g) {
         super.setupRotations(state, poseStack, f, g);
         if (state.isPassenger) {
             poseStack.translate(0, -0.5, 0);
@@ -58,7 +59,7 @@ public class ClientZombieVillagerRenderer extends PetRenderer<@NotNull ClientZom
     }
 
     @Override
-    public void extractRenderState(ClientZombieVillager zombieVillager, ZombieVillagerRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientZombieVillager zombieVillager, @NonNull ZombieVillagerRenderState state, float f) {
         super.extractRenderState(zombieVillager, state, f);
         state.isPassenger = zombieVillager.isPassenger() || zombieVillager.sitting;
     }

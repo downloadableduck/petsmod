@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.entity.layers.CreeperPowerLayer;
 import net.minecraft.client.renderer.entity.state.CreeperRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -43,17 +44,17 @@ public class ClientCreeperRenderer extends PetRenderer<@NotNull ClientCreeper, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(CreeperRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull CreeperRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/creeper/creeper.png");
     }
 
     @Override
-    public CreeperRenderState createRenderState() {
+    public @NonNull CreeperRenderState createRenderState() {
         return new CreeperRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientCreeper creeper, CreeperRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientCreeper creeper, @NonNull CreeperRenderState state, float f) {
         super.extractRenderState(creeper, state, f);
         String skin = ((IPetRenderState) state).pets$getPetSkin();
         if (Objects.equals(skin, "charged")) {

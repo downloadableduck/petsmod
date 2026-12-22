@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.FoxRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -34,14 +35,14 @@ public class ClientFoxRenderer extends PetRenderer<@NotNull ClientFox, @NotNull 
     }
 
     @Override
-    protected void scale(FoxRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull FoxRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(FoxRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull FoxRenderState livingEntityRenderState) {
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "red")) {
             foxTexturePath = "textures/entity/fox/fox.png";
@@ -54,12 +55,12 @@ public class ClientFoxRenderer extends PetRenderer<@NotNull ClientFox, @NotNull 
     }
 
     @Override
-    public FoxRenderState createRenderState() {
+    public @NonNull FoxRenderState createRenderState() {
         return new FoxRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientFox fox, FoxRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientFox fox, @NonNull FoxRenderState state, float f) {
         super.extractRenderState(fox, state, f);
         state.isSleeping = fox.isPassenger();
     }

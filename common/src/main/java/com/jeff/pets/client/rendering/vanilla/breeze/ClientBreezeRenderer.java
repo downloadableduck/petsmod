@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.layers.BreezeWindLayer;
 import net.minecraft.client.renderer.entity.state.BreezeRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientBreezeRenderer extends PetRenderer<@NotNull ClientBreeze, @NotNull BreezeRenderState, @NotNull BreezeModel> {
 
@@ -34,17 +35,17 @@ public class ClientBreezeRenderer extends PetRenderer<@NotNull ClientBreeze, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(BreezeRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull BreezeRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/breeze/breeze.png");
     }
 
     @Override
-    public BreezeRenderState createRenderState() {
+    public @NonNull BreezeRenderState createRenderState() {
         return new BreezeRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientBreeze breeze, BreezeRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientBreeze breeze, @NonNull BreezeRenderState state, float f) {
         super.extractRenderState(breeze, state, f);
         state.idle.start(0);
     }

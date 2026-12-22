@@ -28,6 +28,7 @@ import net.minecraft.client.renderer.entity.state.CopperGolemRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -40,7 +41,7 @@ public class ClientCopperGolemRenderer extends PetRenderer<@NotNull ClientCopper
         super(context, new CopperGolemModel(context.bakeLayer(ModelLayers.COPPER_GOLEM)), 0.5F);
         this.addLayer(new RenderLayer<>(() -> model) {
             @Override
-            public void submit(@NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, int i, CopperGolemRenderState entityRenderState, float f, float g) {
+            public void submit(@NotNull PoseStack poseStack, @NotNull SubmitNodeCollector submitNodeCollector, int i, @NonNull CopperGolemRenderState entityRenderState, float f, float g) {
                 renderColoredCutoutModel(this.getParentModel(), Identifier.withDefaultNamespace("textures/entity/copper_golem/copper_golem_eyes.png"), poseStack, submitNodeCollector, entityRenderState.lightCoords, entityRenderState, -1, OverlayTexture.NO_OVERLAY);
             }
         });
@@ -51,7 +52,7 @@ public class ClientCopperGolemRenderer extends PetRenderer<@NotNull ClientCopper
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(CopperGolemRenderState copperGolemRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull CopperGolemRenderState copperGolemRenderState) {
         String skin = ((IPetRenderState) copperGolemRenderState).pets$getPetSkin();
         switch (skin) {
             case "unoxidized" -> copperGolemTexturePath = "textures/entity/copper_golem/copper_golem.png";
@@ -63,7 +64,7 @@ public class ClientCopperGolemRenderer extends PetRenderer<@NotNull ClientCopper
     }
 
     @Override
-    public CopperGolemRenderState createRenderState() {
+    public @NonNull CopperGolemRenderState createRenderState() {
         return new CopperGolemRenderState();
     }
 }

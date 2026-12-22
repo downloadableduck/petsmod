@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.PolarBearRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPolarBearRenderer extends PetRenderer<@NotNull ClientPolarBear, @NotNull PolarBearRenderState, @NotNull PolarBearModel> {
 
@@ -46,12 +47,12 @@ public class ClientPolarBearRenderer extends PetRenderer<@NotNull ClientPolarBea
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(PolarBearRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull PolarBearRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/bear/polarbear.png");
     }
 
     @Override
-    public PolarBearRenderState createRenderState() {
+    public @NonNull PolarBearRenderState createRenderState() {
         return new PolarBearRenderState();
     }
 }

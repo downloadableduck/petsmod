@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.CowRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientCowRenderer extends PetRenderer<@NotNull ClientCow, @NotNull CowRenderState, @NotNull ClientCowModel> {
     public static final ModelLayerLocation COW_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientcow"), "main");
@@ -32,7 +33,7 @@ public class ClientCowRenderer extends PetRenderer<@NotNull ClientCow, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(CowRenderState cowRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull CowRenderState cowRenderState) {
         String skin = ((IPetRenderState) cowRenderState).pets$getPetSkin();
         switch (skin) {
             case "warm" -> cowTexturePath = "textures/entity/cow/cow_warm.png";
@@ -43,14 +44,14 @@ public class ClientCowRenderer extends PetRenderer<@NotNull ClientCow, @NotNull 
     }
 
     @Override
-    protected void scale(CowRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull CowRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public CowRenderState createRenderState() {
+    public @NonNull CowRenderState createRenderState() {
         return new CowRenderState();
     }
 }

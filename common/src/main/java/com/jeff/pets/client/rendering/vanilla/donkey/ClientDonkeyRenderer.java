@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.DonkeyRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientDonkeyRenderer extends PetRenderer<@NotNull ClientDonkey, @NotNull DonkeyRenderState, @NotNull DonkeyModel> {
     public static final ModelLayerLocation DONKEY_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientdonkey"), "main");
@@ -38,17 +39,17 @@ public class ClientDonkeyRenderer extends PetRenderer<@NotNull ClientDonkey, @No
         return LayerDefinition.create(new MeshDefinition(), 64, 32);
     }
 
-    public @NotNull Identifier getTextureLocation(DonkeyRenderState donkeyRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull DonkeyRenderState donkeyRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/horse/donkey.png");
     }
 
-    protected void scale(DonkeyRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull DonkeyRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
-    public DonkeyRenderState createRenderState() {
+    public @NonNull DonkeyRenderState createRenderState() {
         return new DonkeyRenderState();
     }
 }

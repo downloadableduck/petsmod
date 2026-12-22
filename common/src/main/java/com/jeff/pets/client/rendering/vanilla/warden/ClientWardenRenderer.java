@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.WardenRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientWardenRenderer extends PetRenderer<@NotNull ClientWarden, @NotNull WardenRenderState, @NotNull WardenModel> {
 
@@ -31,12 +32,12 @@ public class ClientWardenRenderer extends PetRenderer<@NotNull ClientWarden, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(WardenRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull WardenRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/warden/warden.png");
     }
 
     @Override
-    public WardenRenderState createRenderState() {
+    public @NonNull WardenRenderState createRenderState() {
         return new WardenRenderState();
     }
 }

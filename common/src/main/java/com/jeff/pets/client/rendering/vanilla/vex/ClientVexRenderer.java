@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.VexRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientVexRenderer extends PetRenderer<@NotNull ClientVex, @NotNull VexRenderState, @NotNull VexModel> {
 
@@ -31,12 +32,12 @@ public class ClientVexRenderer extends PetRenderer<@NotNull ClientVex, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(VexRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull VexRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/illager/vex.png");
     }
 
     @Override
-    public VexRenderState createRenderState() {
+    public @NonNull VexRenderState createRenderState() {
         return new VexRenderState();
     }
 }

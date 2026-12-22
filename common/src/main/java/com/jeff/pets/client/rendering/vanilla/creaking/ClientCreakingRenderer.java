@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.CreakingRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientCreakingRenderer extends PetRenderer<@NotNull ClientCreaking, @NotNull CreakingRenderState, @NotNull CreakingModel> {
 
@@ -31,17 +32,17 @@ public class ClientCreakingRenderer extends PetRenderer<@NotNull ClientCreaking,
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(CreakingRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull CreakingRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/creaking/creaking.png");
     }
 
     @Override
-    public CreakingRenderState createRenderState() {
+    public @NonNull CreakingRenderState createRenderState() {
         return new CreakingRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientCreaking creaking, CreakingRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientCreaking creaking, @NonNull CreakingRenderState state, float f) {
         super.extractRenderState(creaking, state, f);
         state.isFullyFrozen = false;
         state.canMove = true;

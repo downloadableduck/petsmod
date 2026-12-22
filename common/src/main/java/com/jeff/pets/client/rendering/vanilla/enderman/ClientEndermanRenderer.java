@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.layers.EnderEyesLayer;
 import net.minecraft.client.renderer.entity.state.EndermanRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientEndermanRenderer extends PetRenderer<@NotNull ClientEnderman, @NotNull EndermanRenderState, @NotNull EndermanModel<@NotNull EndermanRenderState>> {
     public static final ModelLayerLocation ENDERMAN_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientenderman"), "main");
@@ -34,12 +35,12 @@ public class ClientEndermanRenderer extends PetRenderer<@NotNull ClientEnderman,
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(EndermanRenderState endermanRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull EndermanRenderState endermanRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/enderman/enderman.png");
     }
 
     @Override
-    public EndermanRenderState createRenderState() {
+    public @NonNull EndermanRenderState createRenderState() {
         return new EndermanRenderState();
     }
 }

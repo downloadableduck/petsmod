@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientPigRenderer extends PetRenderer<@NotNull ClientPig, @NotNull LivingEntityRenderState, @NotNull ClientPigModel> {
     public static final ModelLayerLocation PIG_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientpig"), "main");
@@ -47,7 +48,7 @@ public class ClientPigRenderer extends PetRenderer<@NotNull ClientPig, @NotNull 
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(LivingEntityRenderState pigRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull LivingEntityRenderState pigRenderState) {
         String skin = ((IPetRenderState) pigRenderState).pets$getPetSkin();
         switch (skin) {
             case "warm" -> pigTexturePath = "textures/entity/pig/pig_warm.png";
@@ -58,7 +59,7 @@ public class ClientPigRenderer extends PetRenderer<@NotNull ClientPig, @NotNull 
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 }

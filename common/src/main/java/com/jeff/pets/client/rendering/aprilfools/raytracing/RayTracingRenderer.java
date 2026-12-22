@@ -26,6 +26,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.entity.player.PlayerSkin;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class RayTracingRenderer extends PetRenderer<@NotNull RayTracing, @NotNull AvatarRenderState, @NotNull HumanoidModel<@NotNull AvatarRenderState>> {
 
@@ -57,18 +58,18 @@ public class RayTracingRenderer extends PetRenderer<@NotNull RayTracing, @NotNul
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(AvatarRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull AvatarRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/ray_tracing.png");
     }
 
 
     @Override
-    public AvatarRenderState createRenderState() {
+    public @NonNull AvatarRenderState createRenderState() {
         return new AvatarRenderState();
     }
 
     @Override
-    public void extractRenderState(RayTracing rayTracing, AvatarRenderState state, float f) {
+    public void extractRenderState(@NonNull RayTracing rayTracing, @NonNull AvatarRenderState state, float f) {
         super.extractRenderState(rayTracing, state, f);
         state.skin = this.getSkinFromRayTracingTexture();
         state.showCape = false;

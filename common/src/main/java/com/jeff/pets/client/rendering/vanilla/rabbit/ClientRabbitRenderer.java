@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.RabbitRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientRabbitRenderer extends PetRenderer<@NotNull ClientRabbit, @NotNull RabbitRenderState, @NotNull ClientRabbitModel> {
     public static final ModelLayerLocation RABBIT_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientrabbit"), "main");
@@ -46,10 +47,10 @@ public class ClientRabbitRenderer extends PetRenderer<@NotNull ClientRabbit, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(RabbitRenderState rabbitRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull RabbitRenderState rabbitRenderState) {
         String skin = ((IPetRenderState) rabbitRenderState).pets$getPetSkin();
         switch (skin) {
-            case "brown" -> rabbitTextureLocation = "textures/entity/rabbit/brown.png";
+            case "brown" -> rabbitTextureLocation = "textures/entity/rabbit/rabbit_brown.png";
             case "white" -> rabbitTextureLocation = "textures/entity/rabbit/rabbit_white.png";
             case "black" -> rabbitTextureLocation = "textures/entity/rabbit/rabbit_black.png";
             case "gold" -> rabbitTextureLocation = "textures/entity/rabbit/rabbit_gold.png";
@@ -64,12 +65,12 @@ public class ClientRabbitRenderer extends PetRenderer<@NotNull ClientRabbit, @No
     }
 
     @Override
-    public RabbitRenderState createRenderState() {
+    public @NonNull RabbitRenderState createRenderState() {
         return new RabbitRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientRabbit rabbit, RabbitRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientRabbit rabbit, @NonNull RabbitRenderState state, float f) {
         super.extractRenderState(rabbit, state, f);
         state.hopAnimationState.start(0);
     }

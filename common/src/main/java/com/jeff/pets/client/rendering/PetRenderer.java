@@ -31,6 +31,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.client.Central.CONFIG;
 
@@ -45,7 +46,7 @@ public abstract class PetRenderer<D extends AbstractPet, U extends LivingEntityR
     }
 
     @Override
-    public void extractRenderState(D entity, U state, float f) {
+    public void extractRenderState(@NonNull D entity, @NonNull U state, float f) {
         try {
             super.extractRenderState(entity, state, f);
         } catch (Exception ignored) {
@@ -72,7 +73,7 @@ public abstract class PetRenderer<D extends AbstractPet, U extends LivingEntityR
     }
 
     @Override
-    public RenderType getRenderType(U state, boolean transparent, boolean force, boolean glowing) {
+    public RenderType getRenderType(@NonNull U state, boolean transparent, boolean force, boolean glowing) {
         if (Minecraft.getInstance().gui.screen() instanceof PetsConfigScreen) {
             return RenderTypes.entityTranslucent(this.getTextureLocation(state));
         }

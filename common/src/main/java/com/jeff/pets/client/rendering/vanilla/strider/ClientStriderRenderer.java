@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.StriderRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -43,11 +44,11 @@ public class ClientStriderRenderer extends PetRenderer<@NotNull ClientStrider, @
     }
 
     @Override
-    public StriderRenderState createRenderState() {
+    public @NonNull StriderRenderState createRenderState() {
         return new StriderRenderState();
     }
 
-    public @NotNull Identifier getTextureLocation(StriderRenderState striderRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull StriderRenderState striderRenderState) {
         String skin = ((IPetRenderState) striderRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "warm")) {
             striderTexturePath = "textures/entity/strider/strider.png";

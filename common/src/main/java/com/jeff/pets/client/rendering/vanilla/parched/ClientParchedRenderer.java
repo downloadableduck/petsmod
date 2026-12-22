@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientParchedRenderer extends PetRenderer<@NotNull ClientParched, @NotNull SkeletonRenderState, @NotNull SkeletonModel<@NotNull SkeletonRenderState>> {
 
@@ -32,17 +33,17 @@ public class ClientParchedRenderer extends PetRenderer<@NotNull ClientParched, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SkeletonRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SkeletonRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/skeleton/parched.png");
     }
 
     @Override
-    public SkeletonRenderState createRenderState() {
+    public @NonNull SkeletonRenderState createRenderState() {
         return new SkeletonRenderState();
     }
 
     @Override
-    public void setupRotations(SkeletonRenderState state, @NotNull PoseStack poseStack, float f, float g) {
+    public void setupRotations(@NonNull SkeletonRenderState state, @NotNull PoseStack poseStack, float f, float g) {
         super.setupRotations(state, poseStack, f, g);
         if (state.isPassenger) {
             poseStack.translate(0, -0.5, 0);
@@ -50,7 +51,7 @@ public class ClientParchedRenderer extends PetRenderer<@NotNull ClientParched, @
     }
 
     @Override
-    public void extractRenderState(ClientParched parched, SkeletonRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientParched parched, @NonNull SkeletonRenderState state, float f) {
         super.extractRenderState(parched, state, f);
         state.isPassenger = parched.isPassenger() || parched.sitting;
     }

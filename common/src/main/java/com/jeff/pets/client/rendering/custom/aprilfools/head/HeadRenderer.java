@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class HeadRenderer extends PetRenderer<@NotNull Head, @NotNull LivingEntityRenderState, @NotNull HeadModel> {
     public HeadRenderer(final EntityRendererProvider.Context context) {
@@ -28,12 +29,12 @@ public class HeadRenderer extends PetRenderer<@NotNull Head, @NotNull LivingEnti
     }
 
     @Override
-    public LivingEntityRenderState createRenderState() {
+    public @NonNull LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(final LivingEntityRenderState state) {
+    public @NonNull Identifier getTextureLocation(final @NonNull LivingEntityRenderState state) {
         String skin = ((IPetRenderState) state).pets$getPetSkin();
         return Minecraft.getInstance().playerSkinRenderCache().getOrDefault(ResolvableProfile.createUnresolved(skin)).playerSkin().body().texturePath();
     }

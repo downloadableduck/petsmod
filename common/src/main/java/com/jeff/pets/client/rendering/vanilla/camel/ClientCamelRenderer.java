@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.CamelRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -35,14 +36,14 @@ public class ClientCamelRenderer extends PetRenderer<@NotNull ClientCamel, @NotN
     }
 
     @Override
-    protected void scale(CamelRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull CamelRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.45f, 0.45f, 0.45f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(CamelRenderState camelRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull CamelRenderState camelRenderState) {
         String skin = ((IPetRenderState) camelRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "camel")) {
             camelTexturePath = "textures/entity/camel/camel.png";
@@ -55,12 +56,12 @@ public class ClientCamelRenderer extends PetRenderer<@NotNull ClientCamel, @NotN
     }
 
     @Override
-    public CamelRenderState createRenderState() {
+    public @NonNull CamelRenderState createRenderState() {
         return new CamelRenderState();
     }
 
     @Override
-    public void extractRenderState(ClientCamel camel, CamelRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientCamel camel, @NonNull CamelRenderState state, float f) {
         super.extractRenderState(camel, state, f);
         if (camel.isOnHead) {
             state.sitAnimationState.start(0);

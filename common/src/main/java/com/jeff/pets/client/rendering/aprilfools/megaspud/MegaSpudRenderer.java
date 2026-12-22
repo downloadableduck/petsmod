@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SlimeRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class MegaSpudRenderer extends PetRenderer<@NotNull MegaSpud, @NotNull SlimeRenderState, @NotNull MegaSpudModel> {
 
@@ -31,17 +32,17 @@ public class MegaSpudRenderer extends PetRenderer<@NotNull MegaSpud, @NotNull Sl
     }
 
     @Override
-    protected void scale(SlimeRenderState state, PoseStack poseStack) {
+    protected void scale(@NonNull SlimeRenderState state, PoseStack poseStack) {
         poseStack.scale(9, 12, 9);
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SlimeRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SlimeRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/slime/mega_spud.png");
     }
 
     @Override
-    public SlimeRenderState createRenderState() {
+    public @NonNull SlimeRenderState createRenderState() {
         return new SlimeRenderState();
     }
 }

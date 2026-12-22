@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.AxolotlRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientAxolotlRenderer extends PetRenderer<@NotNull ClientAxolotl, @NotNull AxolotlRenderState, @NotNull AdultAxolotlModel> {
     public static final ModelLayerLocation AXOLOTL_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientaxolotl"), "main");
@@ -34,7 +35,7 @@ public class ClientAxolotlRenderer extends PetRenderer<@NotNull ClientAxolotl, @
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(AxolotlRenderState axolotlRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull AxolotlRenderState axolotlRenderState) {
         String skin = ((IPetRenderState) axolotlRenderState).pets$getPetSkin();
         switch (skin) {
             case "brown" -> axolotlTextureLocation = "textures/entity/axolotl/axolotl_wild.png";
@@ -47,14 +48,14 @@ public class ClientAxolotlRenderer extends PetRenderer<@NotNull ClientAxolotl, @
     }
 
     @Override
-    protected void scale(AxolotlRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull AxolotlRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public AxolotlRenderState createRenderState() {
+    public @NonNull AxolotlRenderState createRenderState() {
         return new AxolotlRenderState();
     }
 }

@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class PoisonousPotatoZombieRenderer extends PetRenderer<@NotNull PoisonousPotatoZombie, @NotNull ZombieRenderState, @NotNull ClientZombieModel> {
 
@@ -39,17 +40,17 @@ public class PoisonousPotatoZombieRenderer extends PetRenderer<@NotNull Poisonou
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(ZombieRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull ZombieRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/zombie/poisonous_potato_zombie.png");
     }
 
     @Override
-    public ZombieRenderState createRenderState() {
+    public @NonNull ZombieRenderState createRenderState() {
         return new ZombieRenderState();
     }
 
     @Override
-    public void setupRotations(ZombieRenderState state, @NotNull PoseStack poseStack, float f, float g) {
+    public void setupRotations(@NonNull ZombieRenderState state, @NotNull PoseStack poseStack, float f, float g) {
         super.setupRotations(state, poseStack, f, g);
         if (state.isPassenger) {
             poseStack.translate(0, -0.5, 0);

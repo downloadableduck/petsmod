@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.entity.layers.SkeletonClothingLayer;
 import net.minecraft.client.renderer.entity.state.BoggedRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientBoggedRenderer extends PetRenderer<@NotNull ClientBogged, @NotNull BoggedRenderState, @NotNull BoggedModel> {
 
@@ -35,17 +36,17 @@ public class ClientBoggedRenderer extends PetRenderer<@NotNull ClientBogged, @No
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(BoggedRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull BoggedRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/skeleton/bogged.png");
     }
 
     @Override
-    public BoggedRenderState createRenderState() {
+    public @NonNull BoggedRenderState createRenderState() {
         return new BoggedRenderState();
     }
 
     @Override
-    public void setupRotations(BoggedRenderState state, @NotNull PoseStack poseStack, float f, float g) {
+    public void setupRotations(@NonNull BoggedRenderState state, @NotNull PoseStack poseStack, float f, float g) {
         super.setupRotations(state, poseStack, f, g);
         if (state.isPassenger) {
             poseStack.translate(0, -0.5, 0);
@@ -53,7 +54,7 @@ public class ClientBoggedRenderer extends PetRenderer<@NotNull ClientBogged, @No
     }
 
     @Override
-    public void extractRenderState(ClientBogged bogged, BoggedRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientBogged bogged, @NonNull BoggedRenderState state, float f) {
         super.extractRenderState(bogged, state, f);
         state.isPassenger = bogged.isPassenger() || bogged.sitting;
     }

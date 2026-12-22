@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.GuardianRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientElderGuardianRenderer extends PetRenderer<@NotNull ClientElderGuardian, @NotNull GuardianRenderState, @NotNull GuardianModel> {
     public static final ModelLayerLocation ELDER_GUARDIAN_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientelderguardian"), "main");
@@ -31,18 +32,18 @@ public class ClientElderGuardianRenderer extends PetRenderer<@NotNull ClientElde
     }
 
     @Override
-    protected void scale(GuardianRenderState state, PoseStack poseStack) {
+    protected void scale(@NonNull GuardianRenderState state, PoseStack poseStack) {
         poseStack.scale(2.35f, 2.35f, 2.35f);
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(GuardianRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull GuardianRenderState livingEntityRenderState) {
         livingEntityRenderState.spikesAnimation = 1;
         return Identifier.withDefaultNamespace("textures/entity/guardian/guardian_elder.png");
     }
 
     @Override
-    public GuardianRenderState createRenderState() {
+    public @NonNull GuardianRenderState createRenderState() {
         return new GuardianRenderState();
     }
 }

@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.BeeRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -35,14 +36,14 @@ public class ClientBeeRenderer extends PetRenderer<@NotNull ClientBee, @NotNull 
     }
 
     @Override
-    protected void scale(BeeRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull BeeRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(BeeRenderState beeRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull BeeRenderState beeRenderState) {
         String skin = ((IPetRenderState) beeRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "happy")) {
             beeTexturePath = "textures/entity/bee/bee.png";
@@ -53,7 +54,7 @@ public class ClientBeeRenderer extends PetRenderer<@NotNull ClientBee, @NotNull 
     }
 
     @Override
-    public BeeRenderState createRenderState() {
+    public @NonNull BeeRenderState createRenderState() {
         return new BeeRenderState();
     }
 }

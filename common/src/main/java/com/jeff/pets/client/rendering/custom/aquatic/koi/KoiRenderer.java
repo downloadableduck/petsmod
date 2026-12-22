@@ -19,6 +19,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -31,7 +32,7 @@ public class KoiRenderer extends PetRenderer<Koi, PetRenderState, KoiModel> {
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(@NotNull PetRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NotNull PetRenderState state) {
         return Identifier.fromNamespaceAndPath(MOD_ID, "textures/entity/koi/koi.png");
     }
 

@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.state.VillagerRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientWanderingTraderRenderer extends PetRenderer<@NotNull ClientWanderingTrader, @NotNull VillagerRenderState, @NotNull VillagerModel> {
     public static final ModelLayerLocation WANDERING_TRADER_LOCATION = new ModelLayerLocation(Identifier.withDefaultNamespace("clientwanderingtrader"), "main");
@@ -32,12 +33,12 @@ public class ClientWanderingTraderRenderer extends PetRenderer<@NotNull ClientWa
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(VillagerRenderState villagerRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull VillagerRenderState villagerRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/wandering_trader/wandering_trader.png");
     }
 
     @Override
-    public VillagerRenderState createRenderState() {
+    public @NonNull VillagerRenderState createRenderState() {
         return new VillagerRenderState();
     }
 }

@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.SquidRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -35,7 +36,7 @@ public class ClientSquidRenderer extends PetRenderer<@NotNull ClientSquid, @NotN
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SquidRenderState squidRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SquidRenderState squidRenderState) {
         String skin = ((IPetRenderState) squidRenderState).pets$getPetSkin();
         if (Objects.equals(skin, "squid")) {
             squidTexturePath = "textures/entity/squid/squid.png";
@@ -53,7 +54,7 @@ public class ClientSquidRenderer extends PetRenderer<@NotNull ClientSquid, @NotN
     }
 
     @Override
-    public SquidRenderState createRenderState() {
+    public @NonNull SquidRenderState createRenderState() {
         return new SquidRenderState();
     }
 }

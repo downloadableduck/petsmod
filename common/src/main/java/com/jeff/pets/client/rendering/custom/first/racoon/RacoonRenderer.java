@@ -20,6 +20,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -40,7 +41,7 @@ public class RacoonRenderer extends PetRenderer<@NotNull Racoon, @NotNull Racoon
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(RacoonRenderState state) {
+    public @NonNull Identifier getTextureLocation(@NonNull RacoonRenderState state) {
         String racoonTexturePath;
         if (!state.isServerEntity) {
             String skin = ((IPetRenderState) state).pets$getPetSkin();
@@ -56,12 +57,12 @@ public class RacoonRenderer extends PetRenderer<@NotNull Racoon, @NotNull Racoon
     }
 
     @Override
-    public RacoonRenderState createRenderState() {
+    public @NonNull RacoonRenderState createRenderState() {
         return new RacoonRenderState();
     }
 
     @Override
-    public void extractRenderState(Racoon racoon, RacoonRenderState state, float f) {
+    public void extractRenderState(@NonNull Racoon racoon, @NonNull RacoonRenderState state, float f) {
         super.extractRenderState(racoon, state, f);
         state.isPassenger = racoon.isPassenger() || racoon.sitting;
         state.isServerEntity = racoon.getEntityData().get(Racoon.IS_SERVER_ENTITY);

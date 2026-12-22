@@ -1,3 +1,5 @@
+import jdk.jfr.internal.Repository
+
 /*
  * MIT License
  *
@@ -11,10 +13,11 @@
  */
 
 plugins {
-    // This version of Minecraft is not obfuscated, so Loom is set up without remapping.
+    id 'java'
     id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
     id 'architectury-plugin' version '3.5-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.6.1' apply false
+    id 'me.modmuss50.mod-publish-plugin' version "2.2.1"
 }
 
 architectury {
@@ -28,34 +31,29 @@ allprojects {
 
 subprojects {
 
-    //put stuff here to make it configure for the java agent project as well
+    boolean bad = it.name == "java-agent" || (project.snapshot == "true" && it.name == "neoforge")
 
-    if (it.name == "java-agent") return
-    if (project.snapshot == "true" && it.name == "neoforge") return;
-    apply plugin: 'dev.architectury.loom-no-remap'
-    apply plugin: 'architectury-plugin'
+    if (!bad) {
+        apply plugin: 'architectury-plugin'
+        apply plugin: 'dev.architectury.loom-no-remap'
+    }
     apply plugin: 'maven-publish'
+    apply plugin: 'java'
+    apply plugin: 'me.modmuss50.mod-publish-plugin'
 
     repositories {
         maven { url "https://maven.terraformersmc.com/" }
         maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
-
-        // Add repositories to retrieve artifacts from in here.
-        // You should only use this when depending on other mods because
-        // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-        // See https://docs.gradle.org/current/userguide/declaring_repositories.html
-        // for more information about repositories.
     }
 
     dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        implementation "io.ably:ably-java:${project.ably_version}"
+        if (!bad) {
+            minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+            implementation "io.ably:ably-java:${project.ably_version}"
+        }
     }
 
     java {
-        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-        // if it is present.
-        // If you remove this line, sources will not be generated.
         withSourcesJar()
         withJavadocJar()
 
@@ -67,7 +65,6 @@ subprojects {
         it.options.release = 25
     }
 
-    // Configure Maven publishing.
     publishing {
         publications {
             mavenJava(MavenPublication) {
@@ -75,20 +72,17 @@ subprojects {
                 from components.java
             }
         }
-
-        // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-        repositories {
-            // Add repositories to publish to here.
-            // Notice: This block does NOT have the same function as the block in the top level.
-            // The repositories here will be used for publishing your artifact, not for
-            // retrieving dependencies.
-        }
     }
 
     tasks.register('combineJars', Jar) {
         archiveFileName = "pets-mod-${project.mod_version}-${project.minecraft_version}-${project.platform}.jar"
         from(zipTree(tasks.named('jar').get().archiveFile))
-        from(zipTree(tasks.named('shadowJar').get().archiveFile))
+        try {
+            tasks.named('shadowJar')
+        } catch (UnknownTaskException ignored) {
+            return;
+        }
+        from(zipTree(tasks.named('shadowJar').present ? tasks.named('shadowJar').get().archiveFile : jar.archiveFile))
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 
@@ -103,6 +97,58 @@ subprojects {
     tasks.named('build') {
         finalizedBy 'combineJars'
     }
+
+    publishMods {
+        type = STABLE
+        file = combineJars.archiveFile
+        String classifier = capitalize(project.platform)
+        classifier = classifier == "Java-agent" ? "Java-Agent" : classifier;
+        version = "${project.mod_version}-${project.minecraft_version}-${classifier}"
+        displayName = "Pets Mod ${project.mod_version} for ${classifier.replace("-", " ").replace("Neo", "Neoforge")} ${project.minecraft_version}"
+        modLoaders.add(name)
+        if (project.additionalPlatform != "") {
+            modLoaders.add(project.additionalPlatform)
+        }
+        modrinth {
+            for (String str : project.supported_versions.split(",")) {
+                minecraftVersions.add(str)
+            }
+            if (!minecraftVersions.get().contains(project.minecraft_version)) {
+                throw new IllegalArgumentException("Mismatch between the set Minecraft version and the supported versions array!")
+            }
+            accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+            projectId = "WwqTyEtB"
+            environment = CLIENT_ONLY
+            additionalFile(sourcesJar.archiveFile.get().asFile) {
+                type = SOURCES_JAR
+            }
+            additionalFile(javadocJar.archiveFile.get().asFile) {
+                type = JAVADOC_JAR
+            }
+            if (project.platform == "fabric") {
+                requires("fabric-api")
+            }
+        }
+        github {
+            accessToken = providers.environmentVariable("GITHUB_TOKEN")
+            repository = "downloadableduck/petsmod"
+            commitish = project.minecraft_version
+            tagName = "${project.mod_version}-${project.minecraft_version}-${project.platform}"
+        }
+        curseforge {
+            if (project.platform == "java-agent") return;
+            for (String str : project.supported_versions.split(",")) {
+                minecraftVersions.add(str)
+            }
+            if (!minecraftVersions.get().contains(project.minecraft_version)) {
+                throw new IllegalArgumentException("Mismatch between the set Minecraft version and the supported versions array!")
+            }
+            accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+            projectId = "1560190"
+            client = true
+            server = false
+        }
+    }
 }
 
 tasks.register('buildAll') {
@@ -115,4 +161,55 @@ tasks.register('runAll') {
     dependsOn project(":fabric").tasks.named('runClient')
     dependsOn project(":neoforge").tasks.named('runClient')
     dependsOn project(":java-agent").tasks.named('runClient')
+}
+
+tasks.register('publishAll') {
+    dependsOn 'buildAll'
+    doFirst {
+        if (snapshot == "true") throw new IllegalStateException("Cannot publish snapshot builds automatically! Do it yourself.")
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Are you sure that you want to publish?")
+        String confirmation = scanner.nextLine();
+        if (confirmation.toLowerCase() != "yes") {
+            System.out.println("OK. Have a great day!")
+            throw new BuildCancelledException()
+        }
+        System.out.println("Please enter the changelog below: ");
+        String change = scanner.nextLine();
+        subprojects {
+            publishMods {
+                changelog = change;
+            }
+        }
+    }
+    finalizedBy project(":fabric").tasks.named('publishMods');
+    finalizedBy project(":neoforge").tasks.named('publishMods');
+    finalizedBy project(":java-agent").tasks.named('publishMods');
+}
+
+//ripped this from fabrics StringUtil
+static String capitalize(String s) {
+    if (s.isEmpty()) {
+        return s;
+    } else {
+        int pos;
+        for (pos = 0; pos < s.length() && !Character.isLetterOrDigit(s.codePointAt(pos)); ++pos) {
+        }
+
+        if (pos == s.length()) {
+            return s;
+        } else {
+            int cp = s.codePointAt(pos);
+            int cpUpper = Character.toUpperCase(cp);
+            if (cpUpper == cp) {
+                return s;
+            } else {
+                StringBuilder ret = new StringBuilder(s.length());
+                ret.append(s, 0, pos);
+                ret.appendCodePoint(cpUpper);
+                ret.append(s, pos + Character.charCount(cp), s.length());
+                return ret.toString();
+            }
+        }
+    }
 }

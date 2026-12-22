@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.entity.layers.SkeletonClothingLayer;
 import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public class ClientStrayRenderer extends PetRenderer<@NotNull ClientStray, @NotNull SkeletonRenderState, @NotNull SkeletonModel<@NotNull SkeletonRenderState>> {
 
@@ -35,17 +36,17 @@ public class ClientStrayRenderer extends PetRenderer<@NotNull ClientStray, @NotN
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(SkeletonRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull SkeletonRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/skeleton/stray.png");
     }
 
     @Override
-    public SkeletonRenderState createRenderState() {
+    public @NonNull SkeletonRenderState createRenderState() {
         return new SkeletonRenderState();
     }
 
     @Override
-    public void setupRotations(SkeletonRenderState state, @NotNull PoseStack poseStack, float f, float g) {
+    public void setupRotations(@NonNull SkeletonRenderState state, @NotNull PoseStack poseStack, float f, float g) {
         super.setupRotations(state, poseStack, f, g);
         if (state.isPassenger) {
             poseStack.translate(0, -0.5, 0);
@@ -53,7 +54,7 @@ public class ClientStrayRenderer extends PetRenderer<@NotNull ClientStray, @NotN
     }
 
     @Override
-    public void extractRenderState(ClientStray stray, SkeletonRenderState state, float f) {
+    public void extractRenderState(@NonNull ClientStray stray, @NonNull SkeletonRenderState state, float f) {
         super.extractRenderState(stray, state, f);
         state.isPassenger = stray.isPassenger() || stray.sitting;
     }

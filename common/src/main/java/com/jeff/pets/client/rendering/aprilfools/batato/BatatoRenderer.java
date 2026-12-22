@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.BatRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import static com.jeff.pets.PetsInitializer.MOD_ID;
 
@@ -31,17 +32,17 @@ public class BatatoRenderer extends PetRenderer<@NotNull Batato, @NotNull BatRen
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(BatRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull BatRenderState livingEntityRenderState) {
         return Identifier.withDefaultNamespace("textures/entity/batato.png");
     }
 
     @Override
-    public BatRenderState createRenderState() {
+    public @NonNull BatRenderState createRenderState() {
         return new BatRenderState();
     }
 
     @Override
-    public void extractRenderState(Batato batato, BatRenderState state, float f) {
+    public void extractRenderState(@NonNull Batato batato, @NonNull BatRenderState state, float f) {
         super.extractRenderState(batato, state, f);
         state.flyAnimationState.start(0);
     }

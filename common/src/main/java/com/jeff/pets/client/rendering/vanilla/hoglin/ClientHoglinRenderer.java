@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.HoglinRenderState;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -34,14 +35,14 @@ public class ClientHoglinRenderer extends PetRenderer<@NotNull ClientHoglin, @No
     }
 
     @Override
-    protected void scale(HoglinRenderState state, @NotNull PoseStack poseStack) {
+    protected void scale(@NonNull HoglinRenderState state, @NotNull PoseStack poseStack) {
         if (state.isBaby) {
             poseStack.scale(0.5f, 0.5f, 0.5f);
         }
     }
 
     @Override
-    public @NotNull Identifier getTextureLocation(HoglinRenderState livingEntityRenderState) {
+    public @NonNull Identifier getTextureLocation(@NonNull HoglinRenderState livingEntityRenderState) {
         String skin = ((IPetRenderState) livingEntityRenderState).pets$getPetSkin();
         String hoglinTexturePath;
         if (Objects.equals(skin, "hoglin")) {
@@ -55,7 +56,7 @@ public class ClientHoglinRenderer extends PetRenderer<@NotNull ClientHoglin, @No
     }
 
     @Override
-    public HoglinRenderState createRenderState() {
+    public @NonNull HoglinRenderState createRenderState() {
         return new HoglinRenderState();
     }
 }
