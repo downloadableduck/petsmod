@@ -240,4 +240,9 @@ public class PetsConfigScreen extends Screen {
         this.getDropDownMenu().onScroll(scrollY < 0);
         return bl;
     }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
 }
