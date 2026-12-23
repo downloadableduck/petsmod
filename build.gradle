@@ -76,13 +76,12 @@ subprojects {
 
     tasks.register('combineJars', Jar) {
         archiveFileName = "pets-mod-${project.mod_version}-${project.minecraft_version}-${project.platform}.jar"
-        from(zipTree(tasks.named('jar').get().archiveFile))
-        try {
-            tasks.named('shadowJar')
-        } catch (UnknownTaskException ignored) {
-            return;
+        doFirst {
+            from(zipTree(tasks.named('jar').get().archiveFile))
+            if (project.platform != "common") {
+                from(zipTree(tasks.named('shadowJar').get().archiveFile))
+            }
         }
-        from(zipTree(tasks.named('shadowJar').present ? tasks.named('shadowJar').get().archiveFile : jar.archiveFile))
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 
