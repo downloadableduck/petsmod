@@ -50,6 +50,7 @@ import com.jeff.pets.client.rendering.custom.first.penguin.PenguinModel;
 import com.jeff.pets.client.rendering.custom.first.penguin.PenguinRenderer;
 import com.jeff.pets.client.rendering.custom.first.racoon.RacoonModel;
 import com.jeff.pets.client.rendering.custom.first.racoon.RacoonRenderer;
+import com.jeff.pets.client.rendering.misc.SantaHat;
 import com.jeff.pets.client.rendering.vanilla.allay.ClientAllayRenderer;
 import com.jeff.pets.client.rendering.vanilla.armadillo.ClientArmadilloRenderer;
 import com.jeff.pets.client.rendering.vanilla.axolotl.ClientAxolotlRenderer;
@@ -424,6 +425,7 @@ public class PetsClientInitializer {
         registrar.registerModelLayer(StingrayRenderer.STINGRAY_LOCATION, StingrayModel::createBodyLayer);
         registrar.registerModelLayer(ClientSulfurCubeRenderer.SULFUR_CUBE_LOCATION, SulfurCubeModel::createOuterBodyLayer);
         registrar.registerModelLayer(ClientFrostbiteRenderer.FROSTBITE_LOCATION, ClientZombieRenderer::createBaseZombieLayer);
+        registrar.registerModelLayer(SantaHat.LAYER_LOCATION, SantaHat::createBodyLayer);
     }
 
 
