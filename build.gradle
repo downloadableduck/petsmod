@@ -135,7 +135,6 @@ subprojects {
             tagName = "${project.mod_version}-${project.minecraft_version}-${project.platform}"
         }
         curseforge {
-            if (project.platform == "java-agent") return;
             for (String str : project.supported_versions.split(",")) {
                 minecraftVersions.add(str)
             }

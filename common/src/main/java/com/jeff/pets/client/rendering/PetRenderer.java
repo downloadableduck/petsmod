@@ -43,6 +43,7 @@ public abstract class PetRenderer<D extends AbstractPet, U extends LivingEntityR
 
     public PetRenderer(EntityRendererProvider.Context context, K model, float shadow) {
         super(context, model, shadow);
+        this.addLayer(new SantaHatLayer<>(this, context));
     }
 
     @Override
