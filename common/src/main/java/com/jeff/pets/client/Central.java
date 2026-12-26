@@ -1138,7 +1138,9 @@ public class Central {
     }
 
     public static void onGetInVehicle() {
-        Utils.getLocalActivePet().startRiding(Minecraft.getInstance().player);
+        if (Utils.getLocalActivePet() != null) {
+            Utils.getLocalActivePet().startRiding(Minecraft.getInstance().player);
+        }
     }
 
     public void saveConfig() {
