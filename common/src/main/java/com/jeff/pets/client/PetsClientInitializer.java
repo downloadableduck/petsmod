@@ -50,7 +50,7 @@ import com.jeff.pets.client.rendering.custom.first.penguin.PenguinModel;
 import com.jeff.pets.client.rendering.custom.first.penguin.PenguinRenderer;
 import com.jeff.pets.client.rendering.custom.first.racoon.RacoonModel;
 import com.jeff.pets.client.rendering.custom.first.racoon.RacoonRenderer;
-import com.jeff.pets.client.rendering.misc.SantaHat;
+import com.jeff.pets.client.rendering.hats.*;
 import com.jeff.pets.client.rendering.vanilla.allay.ClientAllayRenderer;
 import com.jeff.pets.client.rendering.vanilla.armadillo.ClientArmadilloRenderer;
 import com.jeff.pets.client.rendering.vanilla.axolotl.ClientAxolotlRenderer;
@@ -419,7 +419,12 @@ public class PetsClientInitializer {
         registrar.registerModelLayer(KoiRenderer.KOI_LOCATION, KoiModel::createBodyLayer);
         registrar.registerModelLayer(StingrayRenderer.STINGRAY_LOCATION, StingrayModel::createBodyLayer);
         registrar.registerModelLayer(ClientSulfurCubeRenderer.SULFUR_CUBE_LOCATION, SulfurCubeModel::createOuterBodyLayer);
-        registrar.registerModelLayer(SantaHat.LAYER_LOCATION, SantaHat::createBodyLayer);
+        registrar.registerModelLayer(SantaHatModel.LAYER_LOCATION, SantaHatModel::createBodyLayer);
+        registrar.registerModelLayer(NewYearsHatThingyModel.LAYER_LOCATION, NewYearsHatThingyModel::createBodyLayer);
+        registrar.registerModelLayer(BirthdayPartyHatModel.LAYER_LOCATION, BirthdayPartyHatModel::createBodyLayer);
+        registrar.registerModelLayer(EggHatModel.LAYER_LOCATION, EggHatModel::createBodyLayer);
+        registrar.registerModelLayer(TurkeyHatModel.LAYER_LOCATION, TurkeyHatModel::createBodyLayer);
+        registrar.registerModelLayer(PumpkinHatModel.LAYER_LOCATION, PumpkinHatModel::createBodyLayer);
     }
 
 
